@@ -3,92 +3,105 @@ file: connection-operational-interface.html
 anchor: fca-curtailment-operation
 key: fcaCurtailmentOperation
 num: '03'
-eyebrow: Flexible connection agreement · Pillar 3
-title: Curtailment activation and operation
+eyebrow: Flexible Connection Agreements · Pillar 3
+title: Activation and operation
 subtitle: When and how is curtailment triggered?
 color: '#C25A00'
 image: ../assets/connection-f4.webp
-philosophy: 'This pillar governs the operational sequence of a curtailment event:
-  what triggers it, who or what activates it, and how much notice the customer receives.'
-tutorial_intro: 'Treat curtailment as an auditable sequence: trigger → notice → execution.
-  The design should make each step observable and implementable.'
+philosophy: This pillar governs how curtailment works in practice. It covers the events that trigger curtailment, the notice
+  the customer receives and how curtailment is executed. This is the pillar where temporal alignment with other mechanisms
+  matters most.
+tutorial_intro: Follow the sequence from triggering event to notification and execution.
 tutorial_sections:
-- title: 1. Define triggering events
-  text: State whether emergency, maintenance, congestion or another condition can
-    activate the flexible limit.
-- title: 2. Define activation mode
-  text: Clarify whether the system operator controls the action, local automation
-    executes it, or the customer self-dispatches.
-- title: 3. Define notification timing
-  text: Record the notice period and distinguish scheduled events from near-real-time
-    or ex-post actions.
-table_intro: Use these rows to reconstruct the full operating sequence and identify
-  any missing step between detection of a network need and the actual limitation of
-  access.
+- title: 1. Identify the triggering event
+  text: Record emergency, maintenance, contingency or expected contingency as applicable; use Other for additional triggers.
+- title: 2. Record the notification
+  text: Distinguish scheduled, day-ahead, intra-day, real-time and ex-post notification.
+- title: 3. Specify how the instruction is executed
+  text: Record DSO-controlled activation, local automation or customer self-dispatch. Consider the distinction between partial
+    limitation and disconnection in your review.
+table_intro: Use these features, definitions and options to describe each agreement consistently. Follow the selection guidance
+  for each row and record additional options under Other where applicable.
 rows:
 - dim: Event type triggering activation
-  dtype: Categorical / multi-select
-  definition: Circumstances under which the system operator activates curtailment.
-  options: Emergency · Maintenance · Congestion · Other
-  read: Select every event that can trigger curtailment.
+  dtype: Categorical
+  definition: It defines the circumstances under which the DSO/TSO activates curtailment.
+  options: Emergency/ maintenance/ contingency/ expected contingency
+  read: Select every event that can trigger curtailment (more than one allowed). If other triggers apply, add them under "Other".
   sources:
-  - label: ISGAN WG9, §3.2.1
+  - label: Joint ISGAN WG9
     open: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf#page=14
     download: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
-  - label: Ormeño-Mejía et al., dimension 6
-    open: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf#page=10
+  - label: Ormeño-Mejía et al.
+    open: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf#page=9
+    download: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+- dim: Curtailment notification
+  dtype: Categorical
+  definition: It defines how far in advance customers are informed of a curtailment event.
+  options: Scheduled/ day-ahead/ intra-day/ real-time/ ex-post
+  read: Select the notice the customer receives before curtailment (one only). If notice depends on the type of event or uses
+    another time frame, describe it under "Other".
+  sources:
+  - label: Joint ISGAN WG9
+    open: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf#page=13
+    download: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
+  - label: Ormeño-Mejía et al.
+    open: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf#page=9
     download: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
 - dim: Activation mode
   dtype: Categorical
-  definition: How curtailment is physically or operationally implemented.
-  options: SO-controlled · Local automation · Customer self-dispatch · Other
-  read: Record the control mode and responsible actor.
+  definition: It defines how the curtailment is activated
+  options: DSO-controlled/ local automation/ customer self-dispatch
+  read: Select how curtailment is physically activated (one only). If another mode applies, describe it under "Other".
   sources:
-  - label: CEER 2023, forms of alternative connections
+  - label: CEER 2023, footnote 42 (p. 28) and p.29
     open: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf#page=28
     download: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf
-  - label: CEER 2020, connection agreements
-    open: ../docs/materials/fca/ceer-dso-procurement-flexibility-2020.pdf#page=18
+  - label: CEER 2020, §4.2
+    open: ../docs/materials/fca/ceer-dso-procurement-flexibility-2020.pdf#page=17
     download: ../docs/materials/fca/ceer-dso-procurement-flexibility-2020.pdf
-- dim: Curtailment notification
-  dtype: Categorical / timeframe
-  definition: How far in advance customers are informed that curtailment will occur.
-  options: Scheduled · Day-ahead · Intraday · Real-time · Ex-post · Other
-  read: Select the applicable notice period; if it depends on event type, describe
-    the rule.
-  sources:
-  - label: ISGAN WG9, §3.2.1
-    open: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf#page=13
-    download: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
-  - label: Ormeño-Mejía et al., dimension 2
-    open: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf#page=10
-    download: ../docs/materials/fca/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
-question: Do the trigger, notice and activation dimensions together describe the full
-  operational sequence of a flexible connection curtailment?
+question: Do the trigger, notification and activation features describe the operational sequence of curtailment?
 prompts:
-- Do event type triggering activation, curtailment notification and activation mode
-  together describe the full sequence of a curtailment event (trigger, notice, execution)
-  or is a step missing?
-- Do the event types (emergency, maintenance, congestion) cover all the situations
-  in which curtailment can be triggered?
-- Is activation mode truly independent of notification time, given that automated
-  schemes generally allow shorter notice periods?
-- Do you think the pillar can capture how curtailment is performed, either as a partial
-  power limitation or as a full disconnection?
+- Do event type triggering activation, curtailment notification and activation mode together describe the full sequence of
+  a curtailment event (trigger, notice, execution) or is a step missing?
+- Do the event types (emergency, maintenance, contingency, expected contingency) cover all the situations in which curtailment
+  can be triggered?
+- Is activation mode truly independent of curtailment notification, given that automated schemes generally allow shorter notice
+  periods?
+- Do you think the pillar can capture how curtailment is performed, either as a partial power limitation or as a full disconnection?
 giscus: FCA Pillar 3 — Curtailment activation and operation
 key_terms:
-- term: Curtailment trigger
-  definition: The event or network condition that authorises activation of the flexible
-    restriction, such as emergency, maintenance or congestion.
 - term: Activation mode
-  definition: How the curtailment instruction is physically implemented, for example
-    by system-operator control, local automation or customer self-dispatch.
+  definition: How the curtailment instruction is physically implemented, for example by system-operator control, local automation
+    or customer self-dispatch.
 - term: Curtailment notification
-  definition: How far in advance the user is informed that a curtailment event will
-    occur.
+  definition: How far in advance the user is informed that a curtailment event will occur.
 - term: Real-time / near-real-time activation
-  definition: Operational activation close to delivery, where notice and response
-    occur within a short interval.
+  definition: Operational activation close to delivery, where notice and response occur within a short interval.
 - term: Partial limitation vs. disconnection
-  definition: Curtailment can reduce available power to an agreed level or, where
-    the framework allows, remove access completely for the event.
+  definition: Curtailment can reduce available power to an agreed level or, where the framework allows, remove access completely
+    for the event.
+- term: Scheduled vs ex-post notification
+  definition: Scheduled notification identifies restrictions in advance; ex-post notification informs the user after immediate
+    activation.
+  source_label: ISGAN–BRIDGE, §3.2.1
+  source_url: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf#page=13
+- term: Certified power control system
+  definition: A certified system that enables the limits of a flexible grid connection to be implemented.
+  source_label: Directive 2019/944, Art. 6a(2)
+  source_url: ../docs/materials/fca/eu-directive-2019-944-consolidated-2025.pdf#page=13
+- term: Contingency / expected contingency
+  definition: The revised framework distinguishes contingency from expected contingency as activation triggers; the scheme
+    should specify the applicable event criteria.
+  source_label: Updated framework definition
+- term: Curtailment trigger
+  definition: The event that prompts activation, classified in the updated framework as emergency, maintenance, contingency
+    or expected contingency.
+  source_label: Updated framework definition
+download_file: docs/materials/fca/fca-pillar-3-mapping-table.docx
+preview_image: assets/fca-pillar-3-mapping-preview.png
+preview_alt: First-page preview of Pillar 3 mapping table
+preview_caption: First-page preview of the original worksheet. Download the editable Word file for the complete table.
+worksheet_title: Ready-to-fill flexible connection agreement mapping table
+worksheet_text: Use Agreement 1–4 consistently across the four pillar worksheets. Record the applicable options and relevant
+  details for each agreement. The original editable Word table is provided unchanged.

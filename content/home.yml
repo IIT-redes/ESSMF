@@ -1,139 +1,125 @@
 editorial_status: approved
 hero:
-  eyebrow: DSO flexibility procurement at distribution level
-  title: Flexibility acquisition mechanisms
-  philosophy: Flexibility is not one market. It is a portfolio of choices on infrastructure, access, pricing, obligations,
-    and procurement.
-  lead: DSOs can combine rules, flexible connections, network tariffs, and market-based procurement, alongside reinforcement
-    and DSO-owned resources.
-  invitation: Review the framework, challenge the boundaries between mechanisms, and help turn it into a practical
-    European reference.
-  primary_button: Follow the decision road
-  secondary_button: Choose a review environment
+  browser_title: Flexibility Acquisition Mechanisms | Common framework
+  title: Flexibility Acquisition Mechanisms | Common framework
+  philosophy: A harmonised conceptual framework and taxonomy of flexibility acquisition
+    mechanisms
+  invitation: Built on European research and project evidence, the framework maps
+    design dimensions, options and interactions for expert discussion.
+  primary_button: Explore the framework
+  secondary_button: Compare the mechanisms
 road_intro:
-  eyebrow: The complete flexibility-acquisition landscape
-  title: From a DSO network need to a justified mechanism portfolio
-  text: Start from the network need, compare the available routes, then combine mechanisms only where their roles
-    and interactions are clear.
+  title: The harmonised conceptual framework
 road_turns:
-- number: '01'
-  kicker: Start
-  title: A network need emerges
-  text: Describe the need by location, timing, duration, severity, and certainty.
-  href: ''
-  selected: false
-- number: '02'
-  kicker: First comparison
-  title: Reinforcement and DSO-owned resources
-  text: Compare reinforcement, operational measures, DSO-owned resources, and third-party flexibility on cost, reliability,
-    timing, and long-term value.
-  href: ''
-  selected: false
-- number: '03'
-  kicker: Administrative path
+- key: need
+  title: DSO network needs
+  text: ''
+  source_label: BRIDGE Annual Activity Report 2024–2025 · §4.2, p. 28
+  source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-25-339I/Bridge_Regulation_Working_Group_-_Annual_Activity_Report_2024-2025.pdf#page=28
+- key: rules
   title: Rules-based approach
-  text: Use mandatory requirements only where justified; define the legal basis, proportionality, and user protection.
-  href: ''
-  selected: false
-- number: '04'
-  kicker: Selected deep dive - implicit signal
-  title: Network tariff design
-  text: Use tariffs to influence routine grid use. Their value depends on a clear network cost driver, customer
-    response, and coordination with other price signals.
+  text: Third parties must deliver a required system service without remuneration.
+    This is a non-market obligation mechanism.
+  source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
+  source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
+- key: tariff
+  title: Network tariffs
+  text: Time- and location-differentiated network charges encourage grid users to
+    adapt consumption or production to network needs through price signals.
   href: pages/tariff-design.html
-  selected: true
-- number: '05'
-  kicker: Selected deep dive - access condition
+  link_label: Network tariffs taxonomy
+  source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
+  source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
+- key: connection
   title: Flexible connection agreement
-  text: Use flexible access when firm capacity is constrained. Define access rights, curtailment, compensation,
-    control, and the path to reinforcement.
+  text: An agreement between the system operator and a service provider permits reduced
+    power exchange at the connection point when required by the network operator.
+    The report primarily considers new connections.
   href: pages/flexibility-connection-agreement.html
-  selected: true
-- number: '06'
-  kicker: Selected deep dive - explicit procurement
-  title: Market-based procurement and local flexibility markets
-  text: Use explicit procurement when a measurable service can be competitively bought. Success depends on liquidity,
-    transparent rules, and compatibility with other markets.
+  link_label: Flexible connection agreement taxonomy
+  source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
+  source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
+- key: market
+  title: Electricity System Services Market
+  text: Flexibility is traded in a dedicated marketplace through bids, using auction
+    or exchange arrangements that may serve local or system-wide needs.
   href: pages/theoretical-market-framework.html
-  selected: true
-- number: '07'
-  kicker: Destination
-  title: An integrated and practical portfolio
-  text: Build a portfolio with clear boundaries, signal priority, protection against double charging or reward,
-    and a defined role for reinforcement.
-  href: ''
-  selected: false
+  link_label: Electricity System Services Market Taxonomy
+  source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
+  source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
 focus_intro:
-  eyebrow: Why we selected three mechanisms for deeper research
-  title: Three interfaces where regulation, system operation, and customer participation meet
-  text: 'We focus on three interfaces: price signals, access conditions, and explicit service procurement.'
-focus_cards:
-- badge: Price
-  title: Tariff design
-  text: Implicit and preventive. Useful for recurring network needs, but sensitive to granularity, fairness, response,
-    and interaction with explicit markets.
-- badge: Access
-  title: Flexible connection
-  text: Contractual and locational. It can unlock capacity quickly, but requires clear curtailment rights, compensation,
-    control, and a reinforcement pathway.
-- badge: Service
-  title: Local flexibility market
-  text: Explicit and measurable. It can reveal flexibility value, but depends on products, liquidity, clearing,
-    coordination, settlement, and network constraints.
-interaction_callout:
-  title: The research gap is often between the mechanisms
-  text: A customer may face a tariff, a connection condition, and a local-market opportunity at the same time. The
-    key questions are signal priority, baselines, double commitment, compensation, liquidity, and reinforcement.
+  title: Foundations for an Harmonised Framework for Flexibility Acquisition Mechanisms
+  text: A harmonised conceptual framework and taxonomy provides the foundation for
+    an efficient design of flexibility acquisition mechanisms, enabling a coordinated
+    implementation to maximise the value of flexibility for the electricity system.
 mechanisms_intro:
-  eyebrow: Three expert-review environments
-  title: Choose a mechanism, examine its dimensions, and help shape the next research line
-  text: Open a mechanism page, review its key dimensions, and leave focused feedback.
+  title: Three mechanisms in detail
+  text: Explore design dimensions, implementation options and links to supporting
+    evidence.
 mechanism_cards:
 - href: pages/tariff-design.html
   image: assets/tariff-t2.webp
-  badge: Price signal
-  title: Tariff design
-  summary: Review signal granularity, customer response, fairness, and coordination with explicit procurement.
-  dimensions:
-  - Network cost driver
-  - Temporal and locational resolution
-  - Response capability
-  - Fairness and protection
-  - Signal coordination
-  - Evidence and performance
-  link_label: Open mechanism page →
+  title: Network tariff design
+  summary: Network tariffs recover network costs and can influence withdrawals and
+    injections. Examine cost drivers, signal resolution, customer response and interactions
+    with other mechanisms.
+  link_label: Explore networ tariff taxonomy →
 - href: pages/flexibility-connection-agreement.html
   image: assets/connection-f1.webp
-  badge: Access signal
-  title: Flexible connection agreement
-  summary: Review why flexible access is offered, the contractual conditions, curtailment operation, and economic
-    arrangements.
-  dimensions:
-  - Rationale and eligibility
-  - Contractual conditions
-  - Curtailment activation and operation
-  - Economic arrangements
-  link_label: Open mechanism page →
+  title: Flexible connection agreements design
+  summary: Define firm and non-firm capacity, eligibility, curtailment conditions,
+    network charges, compensation and transition to firm access where applicable.
+  link_label: Explore Flexibile Connection Agreements taxonomy →
 - href: pages/theoretical-market-framework.html
   image: assets/tmf-screenshot.png
-  badge: Market signal
-  title: Electricity System Services Market
-  summary: Review architecture, coordination, optimization, operation, and network representation.
-  dimensions:
-  - Market architecture
-  - Sub-market coordination
-  - Market optimization
-  - Market operation
-  - Network representation
-  link_label: Open mechanism page →
+  title: Electricity System Services Market Framework
+  summary: A five-pillar taxonomy for describing market architecture, coordination,
+    optimisation, operation and network representation, applicable to local flexibility
+    markets.
+  link_label: Explore the Electricity System Services Market Framework taxonomy →
 expert_invitation:
-  eyebrow: Your expertise is the next turning point
-  title: Turn European experience into practical design guidance
-  text: Choose a mechanism, test its design choices, and share the evidence or experience that should change the
-    framework.
+  title: Turn your experience into practical design guidance
+  text: Researchers, regulators, system operators and market participants are invited
+    to review definitions, identify missing options and share documented examples
+    or regulatory evidence.
   steps:
-  - 1. Select a mechanism
-  - 2. Review its dimensions
-  - 3. Challenge the assumptions
-  - 4. Propose evidence or practice
-  button: Enter the review environments
+  - Choose a mechanism
+  - Inspect its design dimensions
+  - Identify gaps or conflicts
+  - Share references or examples
+  button: Share your feedback
+navigation:
+  team: Research team
+  work: Research and projects
+  mechanisms: Flexibility acquisition mechanisms
+  resources: References and tools
+  submenus:
+  - title: Network Tariffs
+    description: Cost-reflective incentives for network use
+  - title: Flexible Connection Agreements
+    description: Firm and non-firm grid-access conditions
+  - title: Electricity System Services Market
+    description: Market-based procurement
+framework_reference:
+  label: Adapted from BRIDGE Regulation Working Group, Annual Activity Report 2024–2025,
+    Figure 4.4 (p. 28), © European Union 2025, CC BY 4.0. Layout and labels adapted
+    for this website.
+  url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-25-339I/Bridge_Regulation_Working_Group_-_Annual_Activity_Report_2024-2025.pdf#page=28
+footer:
+  attribution: A contribution by Comillas Pontifical University, Institute for Reasearch
+    in Technology (IIT). Supported by the BRIDGE and BRIDGE Relay initiatives.
+  repository_label: GitHub repository
+  repository_url: https://github.com/IIT-redes/ESSMF
+reference_directory:
+  title: References and tools
+  items:
+  - title: BRIDGE Annual Report 2021 — mechanism definitions
+    href: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
+  - title: BRIDGE Annual Activity Report 2024–2025 — conceptual framework
+    href: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-25-339I/Bridge_Regulation_Working_Group_-_Annual_Activity_Report_2024-2025.pdf#page=28
+  - title: Network tariffs — framework and review tools
+    href: pages/tariff-design.html
+  - title: Flexible Connection Agreements — references and tools
+    href: pages/flexibility-connection-agreement.html#resources
+  - title: Electricity System Services Market — references and tools
+    href: pages/theoretical-market-framework.html#resources

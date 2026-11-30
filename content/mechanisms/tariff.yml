@@ -3,10 +3,10 @@ key: tariff
 file: tariff-design.html
 hero:
   eyebrow: Implicit flexibility through network-use price signals
-  title: Tariff design
+  title: Network tariff design
   philosophy: A network tariff is a price signal about when, where, and how grid capacity is used.
-  lead: Tariffs recover network costs and can also influence withdrawals and injections. Good design links a real
-    network cost driver to a signal customers can understand and act on.
+  lead: Network tariffs recover network costs and can influence withdrawals and injections. Examine cost drivers, signal
+    resolution, customer response and interactions with other mechanisms.
   primary_button: Understand the mechanism
   secondary_button: Challenge the proposal
 sections:
@@ -22,15 +22,15 @@ sections:
   why:
     eyebrow: Why it matters
     title: A poorly coordinated tariff can solve one problem and create another
-    text: A tariff can reduce one peak but shift another, distort baselines, or burden users who cannot respond.
-      Test both network value and distributional impact.
+    text: A tariff can reduce one peak but shift another, distort baselines, or burden users who cannot respond. Test
+      both network value and distributional impact.
   who:
     eyebrow: Who is affected?
     title: A multi-actor design
     text: ''
     where_title: Recurring, measurable network patterns
-    where_text: Best suited to recurring, measurable network patterns where customers have enough information and
-      controllability to respond.
+    where_text: Best suited to recurring, measurable network patterns where customers have enough information and controllability
+      to respond.
   framework:
     eyebrow: Shared review structure
     title: Review dimensions

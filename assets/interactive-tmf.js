@@ -346,30 +346,25 @@
     //   - fca: four Flexible Connection Agreement pillars (25% each)
     // Opening the embedded discussion OR selecting "No further feedback" records a pillar once.
     const body = document.body;
-    const scope = body?.dataset?.reviewScope ||
-      ((body?.classList?.contains('connection-page') || body?.classList?.contains('connection-pillar-page')) ? 'fca' : 'tmf');
-
-    const scopeSections = scope === 'fca' ? (cfg.fcaSections || {}) : (cfg.sections || {});
-    const canonicalKeys = scope === 'fca'
-      ? ['fcaRationaleEligibility','fcaContractualConditions','fcaCurtailmentOperation','fcaEconomicArrangements']
-      : ['marketArchitecture','subMarketCoordination','marketOptimization','marketOperation','networkRepresentation'];
-    const configuredKeys = Object.keys(scopeSections);
-    const uniqueKeys = configuredKeys.length ? configuredKeys : canonicalKeys;
-    if (!uniqueKeys.length) return;
-
-    const noFurtherButtons = [...document.querySelectorAll('.looks-fine-button')];
-    const discussionButtons = [...document.querySelectorAll('.load-comments')];
-    const progressActions = [...discussionButtons, ...noFurtherButtons]
-      .filter(el => el.closest('.pillar-section'));
+    const scope = body?.dataset?.reviewScope;
+    if (!['tmf','fca','tariff'].includes(scope)) return;
+    const canonicalKeys = {
+      fca: ['fcaRationaleEligibility','fcaContractualConditions','fcaCurtailmentOperation','fcaEconomicArrangements'],
+      tmf: ['marketArchitecture','subMarketCoordination','marketOptimization','marketOperation','networkRepresentation'],
+      tariff: ['tariff-cost-driver','tariff-resolution','tariff-response','tariff-fairness','tariff-coordination','tariff-performance']
+    };
+    const uniqueKeys = canonicalKeys[scope];
+    const keyForElement = (el) => {
+      const sec = el?.closest('.pillar-section');
+      return el?.dataset?.progressKey || sec?.dataset?.sectionKey || el?.dataset?.feedbackPage || el?.dataset?.pillar || sec?.id || '';
+    };
+    const noFurtherButtons = [...document.querySelectorAll('.looks-fine-button')].filter(el=>uniqueKeys.includes(keyForElement(el)));
+    const discussionButtons = [...document.querySelectorAll('.load-comments')].filter(el=>uniqueKeys.includes(keyForElement(el)));
+    const progressActions = [...discussionButtons, ...noFurtherButtons];
     const percentEl = document.getElementById('progress-percent');
     const fillEl = document.getElementById('progress-fill');
     const progressBox = document.querySelector('.feedback-progress');
     if (!progressBox && !progressActions.length) return;
-
-    const keyForElement = (el) => {
-      const sec = el?.closest('.pillar-section');
-      return el?.dataset?.progressKey || sec?.dataset?.sectionKey || el?.dataset?.pillar || sec?.id || '';
-    };
 
     const storageKey = `${scope}-feedback-progress:session-v23`;
     const noFurtherStorageKey = storageKey + ':no-further';
@@ -418,6 +413,7 @@
     let noFurtherRecorded = loadSet(noFurtherStorageKey);
 
     const syncFromStorage = () => {
+      if (!storage) return;
       completed = loadSet(storageKey);
       noFurtherRecorded = loadSet(noFurtherStorageKey);
     };
@@ -479,7 +475,7 @@
     const showCelebration = () => {
       if (hasCelebrated()) return;
       markCelebrated();
-      const subject = scope === 'fca' ? 'Flexible Connection Agreement review' : 'framework review';
+      const subject = {fca:'Flexible Connection Agreements review',tmf:'Electricity System Services Market review',tariff:'Network Tariffs review'}[scope];
       celebration.innerHTML = `<strong>100% — ${subject} completed!</strong><span>Thank you sincerely for your time, expertise, and contribution. Your feedback helps us build clearer and more practical European flexibility-acquisition guidance.</span><i>🎉 🍫 🎊</i>`;
       celebration.classList.add('show','pulse-once');
       launchLightCelebration();
@@ -509,6 +505,7 @@
       if (percentEl) percentEl.textContent = pct + '%';
       if (fillEl) fillEl.style.width = pct + '%';
       if (progressBox) {
+        progressBox.setAttribute('role','progressbar');
         progressBox.setAttribute('aria-valuemin','0');
         progressBox.setAttribute('aria-valuemax','100');
         progressBox.setAttribute('aria-valuenow',String(pct));

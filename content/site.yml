@@ -1,5 +1,7 @@
-site_title: Flexibility Acquisition Mechanisms
-institution: Comillas IIT / BeFlexible context
+site_title: Flexibility Acquisition Mechanisms | Common framework
+institution: A contribution by Comillas Pontifical University, Institute for Reasearch
+  in Technology (IIT). Supported by the BRIDGE and BRIDGE Relay initiatives.
 language: en
-github_repository_url: '#'
-editor_note: Edit content in Pages CMS; do not edit site_src unless changing design or functionality.
+github_repository_url: https://github.com/IIT-redes/ESSMF
+editor_note: Edit content in Pages CMS; do not edit site_src unless changing design
+  or functionality.

@@ -6,7 +6,7 @@ media:
     extensions: [png, jpg, jpeg, webp, svg]
     rename: safe
   - name: documents
-    label: Library documents
+    label: References and tools
     input: site_src/docs/materials
     output: /docs/materials
     categories: [document]
@@ -53,44 +53,63 @@ content:
     format: yaml
     fields:
       - { name: editorial_status, component: editorial_status }
+      - name: navigation
+        type: object
+        fields:
+          - { name: team, type: string }
+          - { name: work, type: string }
+          - { name: mechanisms, type: string }
+          - { name: resources, type: string }
+          - name: submenus
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: description, type: string }
       - name: hero
         label: Hero area
         type: object
         fields:
-          - { name: eyebrow, type: string }
+          - { name: browser_title, type: string }
           - { name: title, type: string }
           - { name: philosophy, type: text }
-          - { name: lead, type: text }
           - { name: invitation, type: text }
           - { name: primary_button, type: string }
           - { name: secondary_button, type: string }
-      - { name: road_intro, label: Decision road introduction, component: intro_section }
+      - name: road_intro
+        label: Conceptual framework heading
+        type: object
+        fields:
+          - { name: title, type: string }
       - name: road_turns
-        label: Decision road turning points
+        label: Conceptual framework definitions (non-sequential)
         type: object
         list: true
         fields:
-          - { name: number, type: string }
-          - { name: kicker, type: string }
+          - { name: key, type: string }
           - { name: title, type: string }
           - { name: text, type: text }
           - { name: href, type: string }
-          - { name: selected, type: boolean }
-      - { name: focus_intro, label: Why these three mechanisms, component: intro_section }
-      - name: focus_cards
-        label: Three selected mechanisms
-        type: object
-        list: true
-        fields:
-          - { name: badge, type: string }
-          - { name: title, type: string }
-          - { name: text, type: text }
-      - name: interaction_callout
+          - { name: link_label, type: string }
+          - { name: source_label, type: string }
+          - { name: source_url, type: string }
+      - name: framework_reference
         type: object
         fields:
+          - { name: label, type: text }
+          - { name: url, type: string }
+      - name: focus_intro
+        label: Foundations
+        type: object
+        fields:
           - { name: title, type: string }
           - { name: text, type: text }
-      - { name: mechanisms_intro, label: Review environments introduction, component: intro_section }
+      - name: mechanisms_intro
+        label: Mechanisms introduction
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
       - name: mechanism_cards
         label: Mechanism cards
         type: object
@@ -98,27 +117,41 @@ content:
         fields:
           - { name: href, type: string }
           - { name: image, type: image, options: { media: images } }
-          - { name: badge, type: string }
           - { name: title, type: string }
           - { name: summary, type: text }
-          - { name: dimensions, type: string, list: true }
           - { name: link_label, type: string }
       - name: expert_invitation
         label: Expert invitation
         type: object
         fields:
-          - { name: eyebrow, type: string }
           - { name: title, type: string }
           - { name: text, type: text }
           - { name: steps, type: string, list: true }
           - { name: button, type: string }
+      - name: reference_directory
+        label: References and tools directory
+        type: object
+        fields:
+          - { name: title, type: string }
+          - name: items
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: href, type: string }
+      - name: footer
+        type: object
+        fields:
+          - { name: attribution, type: text }
+          - { name: repository_label, type: string }
+          - { name: repository_url, type: string }
 
   - name: mechanisms_workspace
     label: Mechanisms and all review pages
     type: group
     items:
       - name: tariff_workspace
-        label: Tariff design
+        label: Network Tariffs
         type: group
         items:
           - name: tariff_overview
@@ -229,7 +262,7 @@ content:
               - { name: tariff_evidence, label: "06 — Evidence and performance", type: file, path: content/dimensions/tariff-evidence-performance.yml, format: yaml, fields: *dimension_fields }
 
       - name: connection_workspace
-        label: Flexible connection agreement
+        label: Flexible Connection Agreements
         type: group
         items:
           - name: connection_overview
@@ -265,6 +298,12 @@ content:
                       - { name: title, type: string }
                       - { name: text, type: text }
                   - { name: table_intro, type: text }
+                  - { name: worksheet_title, type: string }
+                  - { name: worksheet_text, type: text }
+                  - { name: download_file, type: string }
+                  - { name: preview_image, type: string }
+                  - { name: preview_alt, type: string }
+                  - { name: preview_caption, type: text }
                   - name: key_terms
                     label: Key language
                     type: object
@@ -272,12 +311,14 @@ content:
                     fields:
                       - { name: term, type: string }
                       - { name: definition, type: text }
+                      - { name: source_label, label: Source label, type: string, required: false }
+                      - { name: source_url, label: Source link, type: string, required: false }
                   - name: rows
                     label: Definition and data-entry rows
                     type: object
                     list: true
                     fields:
-                      - { name: dim, label: Dimension, type: string }
+                      - { name: dim, label: Feature, type: string }
                       - { name: dtype, label: Data type, type: string }
                       - { name: definition, type: text }
                       - { name: options, type: text }
@@ -293,7 +334,7 @@ content:
                   - { name: prompts, label: Questionnaire prompts, type: text, list: true }
                   - { name: giscus, label: Exact GitHub Q&A title / Giscus term, type: string }
               - { name: fca_pillar_contract, label: "02 — Contractual conditions", type: file, path: content/connection_pillars/contractual-conditions.yml, format: yaml, fields: *fca_pillar_fields }
-              - { name: fca_pillar_operation, label: "03 — Curtailment activation and operation", type: file, path: content/connection_pillars/curtailment-operation.yml, format: yaml, fields: *fca_pillar_fields }
+              - { name: fca_pillar_operation, label: "03 — Activation and operation", type: file, path: content/connection_pillars/curtailment-operation.yml, format: yaml, fields: *fca_pillar_fields }
               - { name: fca_pillar_economics, label: "04 — Economic arrangements", type: file, path: content/connection_pillars/economic-arrangements.yml, format: yaml, fields: *fca_pillar_fields }
 
       - name: tmf_workspace
@@ -426,7 +467,7 @@ content:
     type: group
     items:
       - name: team
-        label: Who we are
+        label: Research team
         type: file
         path: content/team.yml
         format: yaml
@@ -449,7 +490,7 @@ content:
               - { name: profile_url, type: string }
               - { name: photo_url, type: string, label: IIT profile photo URL }
       - name: work
-        label: Our work
+        label: Research and projects
         type: file
         path: content/work.yml
         format: yaml
@@ -470,23 +511,6 @@ content:
               - { name: people, type: string }
               - { name: relevance, type: text }
               - { name: url, type: string }
-      - name: library
-        label: Library
-        type: file
-        path: content/library.yml
-        format: yaml
-        fields:
-          - { name: editorial_status, component: editorial_status }
-          - { name: intro, component: intro_section }
-          - name: items
-            label: Documents
-            type: object
-            list: true
-            fields:
-              - { name: title, type: string }
-              - { name: description, type: text }
-              - { name: file, type: file, options: { media: documents } }
-              - { name: link_label, type: string }
 
   - name: feedback
     label: Forms and giscus settings

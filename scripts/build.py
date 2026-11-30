@@ -2,6 +2,7 @@ from __future__ import annotations
 from pathlib import Path
 from bs4 import BeautifulSoup
 import shutil, yaml, json, re
+from shared_editorial import harmonise
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'site_src'; CONTENT=ROOT/'content'; DIST=ROOT/'dist'
@@ -72,7 +73,7 @@ def make_pillar_table_preview(soup, pd, depth=1):
         a=soup.new_tag('a', attrs={'href':asset_path(pdf or preview,depth),'target':'_blank','rel':'noopener'})
         img=soup.new_tag('img', attrs={'src':asset_path(preview,depth),'alt':pd.get('preview_alt','Blank Theoretical Market Framework pillar table')})
         a.append(img); fig.append(a)
-        cap=soup.new_tag('figcaption'); cap.string='Blank table supplied for expert mapping. Click to open the full-size template.'; fig.append(cap)
+        cap=soup.new_tag('figcaption'); cap.string=pd.get('preview_caption','Blank table supplied for expert mapping. Click to open the full-size template.'); fig.append(cap)
         card.append(fig)
     return card
 
@@ -105,40 +106,81 @@ def add_or_update_spain_mapping_table(soup, sec, sp):
 
 
 def patch_home():
-    d=load('home.yml'); lib=load('library.yml')
+    from html import escape
+    d=load('home.yml')
     p=SRC/'index.html'; s=BeautifulSoup(p.read_text(encoding='utf-8'),'html.parser')
-    h=s.select_one('.hero-copy'); hd=d['hero']
-    set_text(h.select_one('.eyebrow'),hd['eyebrow']); set_text(h.find('h1'),hd['title']); set_text(h.select_one('.landing-philosophy-line'),hd['philosophy']); set_text(h.select_one('.lead'),hd['lead']); set_text(h.select_one('.landing-invitation'),hd['invitation']); set_text(h.select_one('.button.primary'),hd['primary_button']); set_text(h.select_one('.button.ghost'),hd['secondary_button'])
-    section_patch(s.select_one('#mechanism-road'),d['road_intro'])
-    for el,item in zip(s.select('#mechanism-road .road-turn'),d['road_turns']):
-        set_text(el.select_one('.road-marker'),item['number']); set_text(el.select_one('.road-kicker'),item['kicker']); set_text(el.find('h3'),item['title'])
-        ps=[x for x in el.find_all('p') if 'road-kicker' not in (x.get('class') or [])]
-        if ps: set_text(ps[0],item['text'])
-        if el.name=='a' and item.get('href'): el['href']=item['href']
-    section_patch(s.select_one('#philosophy'),d['focus_intro'])
-    for el,item in zip(s.select('#philosophy .focus-card'),d['focus_cards']): set_text(el.find('span'),item['badge']); set_text(el.find('h3'),item['title']); set_text(el.find('p'),item['text'])
-    call=s.select_one('#philosophy .interaction-callout'); set_text(call.find('h3'),d['interaction_callout']['title']); set_text(call.find('p'),d['interaction_callout']['text'])
-    section_patch(s.select_one('#mechanisms'),d['mechanisms_intro'])
-    for el,item in zip(s.select('#mechanisms .mechanism-card'),d['mechanism_cards']):
-        el['href']=item['href']; img=el.find('img');
-        if img: img['src']=asset_path(item['image'],0)
-        set_text(el.select_one('.mechanism-badge'),item['badge']); set_text(el.find('h3'),item['title']); set_text(el.find('p'),item['summary']); set_text(el.find('small'),item['link_label'])
-        ul=el.select_one('.dimension-preview');
-        if ul:
-            ul.clear()
-            for x in item['dimensions']:
-                li=s.new_tag('li'); li.string=x; ul.append(li)
-    inv=s.select_one('.expert-invitation-card'); iv=d['expert_invitation']; set_text(inv.select_one('.eyebrow'),iv['eyebrow']); set_text(inv.find('h2'),iv['title']); set_text(inv.find('p'),iv['text']); set_text(inv.select_one('.button'),iv['button'])
-    box=inv.select_one('.invitation-steps'); box.clear()
-    for x in iv['steps']:
-        span=s.new_tag('span'); span.string=x; box.append(span)
-    res=s.select_one('#resources'); section_patch(res,lib['intro']); grid=res.select_one('.resource-grid'); grid.clear()
-    for item in lib['items']:
-        a=s.new_tag('a',attrs={'class':'pdf-card hover-lift','href':item['file'],'target':'_blank','rel':'noopener'})
-        sp=s.new_tag('span',attrs={'class':'pdf-icon'}); sp.string=('DOCX' if str(item.get('file','')).lower().endswith('.docx') else 'PDF'); a.append(sp)
-        st=s.new_tag('strong'); st.string=item['title']; a.append(st)
-        em=s.new_tag('em'); em.string=item['description']; a.append(em)
-        sm=s.new_tag('small'); sm.string=item.get('link_label','Open document →'); a.append(sm); grid.append(a)
+    def e(v): return escape(str(v or ''),quote=True)
+    def frag(html): return BeautifulSoup(html,'html.parser')
+    def ref(item):
+        return f'<a class="taxonomy-source" href="{e(item["source_url"])}" target="_blank" rel="noopener">{e(item["source_label"])}</a>'
+    def block(item, cls=''):
+        title=e(item['title'])
+        if item.get('href'):
+            title=f'<a class="taxonomy-link-heading" href="{e(item["href"])}">{title}</a>'
+        return f'<article class="taxonomy-block {cls}"><h3>{title}</h3><p>{e(item["text"])}</p></article>'
+    n=d['navigation']; nav=s.select_one('.primary-menu-shell')
+    set_text(nav.select_one('a[href="pages/who-we-are.html"]'),n['team'])
+    set_text(nav.select_one('a[href="pages/our-work.html"]'),n['work'])
+    set_text(nav.select_one('.menu-toggle'),n['mechanisms'])
+    set_text(nav.select_one('a[href="#resources"]'),n['resources'])
+    for a,item in zip(nav.select('.primary-submenu a'),n['submenus']):
+        set_text(a.find('strong'),item['title']); set_text(a.find('small'),item['description'])
+    hd=d['hero']; h=s.select_one('.hero-copy')
+    set_text(s.title,hd['browser_title']); set_text(h.find('h1'),hd['title'])
+    for old in h.select('.eyebrow,.lead'): old.decompose()
+    set_text(h.select_one('.landing-philosophy-line'),hd['philosophy'])
+    set_text(h.select_one('.landing-invitation'),hd['invitation'])
+    set_text(h.select_one('.button.primary'),hd['primary_button']); set_text(h.select_one('.button.ghost'),hd['secondary_button'])
+    items={x['key']:x for x in d['road_turns']}; fr=d['framework_reference']
+    # Upward arrows express how resources supply flexibility and DSO services;
+    # network reinforcement remains a parallel alternative, not a sequential step.
+    html=f'''<section class="section-pad conceptual-framework-section" id="mechanism-road">
+      <div class="section-heading"><h2>{e(d['road_intro']['title'])}</h2></div>
+      <div class="taxonomy-map taxonomy-map-dso" role="group" aria-label="Conceptual taxonomy of alternatives to address DSO network needs">
+        <article class="taxonomy-topbar"><h3>{e(items['need']['title'])}</h3></article>
+        <div class="taxonomy-branches">
+          <div class="taxonomy-reinforcement"><h3>Network reinforcement</h3></div>
+          <div class="taxonomy-right-column">
+            <div class="taxonomy-flexibility">
+              <h3 class="taxonomy-group-title">Access to flexibility for DSOs</h3>
+              <div class="taxonomy-service-shell">
+                <h4 class="taxonomy-service-title">Distribution system operator services</h4>
+                <div class="taxonomy-services"><span>Congestion management</span><span>Voltage control</span></div>
+              </div>
+            </div>
+            <div class="taxonomy-procedure-arrows" aria-hidden="true"><span class="taxonomy-arrow arrow-left"></span><span class="taxonomy-arrow arrow-right"></span></div>
+            <div class="taxonomy-lower-panel">
+              <div class="taxonomy-owned"><h4>DSO-owned flexibility resources</h4></div>
+              <div class="taxonomy-third-party">
+                <h4>Mechanisms for acquiring DSO services from third parties</h4>
+                <div class="taxonomy-mechanisms">
+                  <div class="taxonomy-implicit"><h4 class="taxonomy-type">Implicit</h4>{block(items['tariff'],'taxonomy-tariff')}</div>
+                  <div class="taxonomy-explicit"><h4 class="taxonomy-type">Explicit</h4><div class="taxonomy-explicit-grid">{block(items['connection'],'taxonomy-connection')}{block(items['market'],'taxonomy-market')}{block(items['rules'],'taxonomy-rules')}</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="taxonomy-resource-row">
+              <div class="taxonomy-assets"><div class="taxonomy-asset-arrows" aria-hidden="true"><span>↑</span><span>↑</span><span>↑</span></div><div class="taxonomy-resource-types"><strong>Generation <small>(including hybrid installations)</small></strong><strong>Demand <small>(including active customers)</small></strong><strong>Storage <small>(stand-alone)</small></strong></div><span class="taxonomy-resource-caption">Third-party flexibility resources</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="taxonomy-caption">Mechanism definitions: {ref(items['rules'])}.<br/><a href="{e(fr['url'])}" target="_blank" rel="noopener">{e(fr['label'])}</a> (framework structure and context).</p>
+      </div>
+    </section>'''
+    s.select_one('#mechanism-road').replace_with(frag(html))
+    f=d['focus_intro']; s.select_one('#philosophy').replace_with(frag(f'<section class="section-pad mechanism-philosophy focus-rationale-section" id="philosophy"><div class="section-heading"><h2>{e(f["title"])}</h2><p>{e(f["text"])}</p></div></section>'))
+    m=s.select_one('#mechanisms'); mi=d['mechanisms_intro']; head=m.select_one('.section-heading'); head.clear()
+    head.append(frag(f'<h2>{e(mi["title"])}</h2><p>{e(mi["text"])}</p>'))
+    grid=m.select_one('.mechanism-card-grid'); grid.clear()
+    for item in d['mechanism_cards']:
+        grid.append(frag(f'<a class="mechanism-card hover-lift" href="{e(item["href"])}"><div class="mechanism-card-figure"><img src="{e(item["image"])}" alt="{e(item["title"])}"/></div><h3>{e(item["title"])}</h3><p>{e(item["summary"])}</p><small>{e(item["link_label"])}</small></a>'))
+    iv=d['expert_invitation']; inv=s.select_one('.expert-invitation-card'); inv.clear()
+    steps=''.join(f'<span>{e(x)}</span>' for x in iv['steps'])
+    inv.append(frag(f'<h2>{e(iv["title"])}</h2><p>{e(iv["text"])}</p><div class="invitation-steps">{steps}</div><a class="button primary" href="#mechanisms">{e(iv["button"])}</a>'))
+    rd=d['reference_directory']; links=''.join(f'<li><a href="{e(x["href"])}"'+(' target="_blank" rel="noopener"' if x['href'].startswith('https:') else '')+f'>{e(x["title"])}</a></li>' for x in rd['items'])
+    s.select_one('#resources').replace_with(frag(f'<section id="resources" class="section-pad reference-directory"><div class="section-heading"><h2>{e(rd["title"])}</h2></div><ul>{links}</ul></section>'))
+    footer=d['footer']; foot=s.select_one('footer.footer'); foot.clear()
+    foot.append(frag(f'<p>{e(footer["attribution"])}</p><p><a class="github-footer-link" href="{e(footer["repository_url"])}">{e(footer["repository_label"])}</a></p>'))
     save(s,DIST/'index.html')
 
 def patch_team():
@@ -494,6 +536,8 @@ def patch_fca_pillars():
                 card=s.new_tag('article',attrs={'class':'fca-key-language-card reveal'})
                 strong=s.new_tag('strong'); strong.string=item.get('term',''); card.append(strong)
                 pterm=s.new_tag('p'); pterm.string=item.get('definition',''); card.append(pterm)
+                if item.get('source_url'):
+                    link=s.new_tag('a',attrs={'class':'term-source','href':item['source_url'],'target':'_blank','rel':'noopener'}); link.string=item.get('source_label','Source'); card.append(link)
                 keygrid.append(card)
         body=s.select_one('.feature-matrix-body')
         if body:
@@ -508,9 +552,14 @@ def patch_fca_pillars():
                     lab=s.new_tag('span',attrs={'class':'definition-reference-label'}); lab.string=ref.get('label',''); box.append(lab)
                     acts=s.new_tag('span',attrs={'class':'definition-reference-actions'})
                     a=s.new_tag('a',attrs={'href':ref.get('open',''),'target':'_blank','rel':'noopener'}); a.string='Open'; acts.append(a)
-                    dl=s.new_tag('a',attrs={'href':ref.get('download',''),'download':''}); dl.string='Download'; acts.append(dl)
+                    if ref.get('download'):
+                        dl=s.new_tag('a',attrs={'href':ref['download'],'download':''}); dl.string='Download'; acts.append(dl)
                     box.append(acts); td.append(box)
                 tr.append(td); body.append(tr)
+        for old in s.select('.pillar-worksheet-preview'): old.decompose()
+        worksheet_card=make_pillar_table_preview(s,d,depth=1)
+        matrix_sec=s.select_one('.pillar-feature-map-section')
+        if worksheet_card and matrix_sec: matrix_sec.insert_after(worksheet_card)
         fb=s.select_one('#pillar-feedback')
         if fb:
             fb['data-section-key']=d.get('key','')
@@ -560,5 +609,9 @@ def main():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(SRC,DIST)
     patch_home(); patch_team(); patch_work(); patch_mechanism('tariff'); patch_mechanism('connection'); patch_tmf(); patch_dimensions(); patch_pillars(); patch_fca_pillars(); build_feedback_config()
+    for page in sorted(DIST.rglob('*.html')):
+        soup=BeautifulSoup(page.read_text(encoding='utf-8'),'html.parser')
+        harmonise(soup,page,load('home.yml'))
+        save(soup,page)
     print(f'Built site at {DIST}')
 if __name__=='__main__': main()

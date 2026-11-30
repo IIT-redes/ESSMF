@@ -3,57 +3,50 @@ key: connection
 file: flexibility-connection-agreement.html
 hero:
   eyebrow: Flexible access under constrained network capacity
-  title: Flexible connection agreement
-  philosophy: A flexible connection turns scarce network capacity into explicit, reviewable
-    conditions for access, curtailment and responsibility.
-  lead: Use the four pillars to describe why flexible access is offered, what the
-    contract contains, how curtailment operates, and how risks and value are allocated.
+  title: Flexible connection agreements design
+  philosophy: A flexible connection turns scarce network capacity into explicit, reviewable conditions for access, curtailment
+    and responsibility.
+  lead: Define firm and non-firm capacity, eligibility, curtailment conditions, network charges, compensation and transition
+    to firm access where applicable.
   primary_button: Explore the four pillars
   secondary_button: How to review
 sections:
   overview:
     eyebrow: Overview and orientation
     title: Flexible access is a connection right with conditions
-    text: A flexible connection allows electrical capacity to connect while injection
-      or withdrawal can be limited or controlled under agreed conditions. The arrangement
-      therefore combines a firm part of the connection with clearly defined flexible
-      access conditions, so the user can understand what capacity is guaranteed and
-      what capacity may be restricted.
+    text: A flexible connection gives a user grid access under agreed limits on injection or withdrawal. The agreement
+      can distinguish firm capacity from additional flexible capacity, specify when restrictions apply, and make the
+      conditions for access explicit. It is a contractual mechanism, not a market procurement product.
   idea:
     eyebrow: What is the proposal?
     title: Describe every flexible connection through the same four design pillars
-    text: The four-pillar structure turns a broad non-firm connection concept into
-      comparable design choices. It separates the reason and eligibility for the offer,
-      the contractual envelope, the operational curtailment process, and the economic
-      consequences so that different schemes can be described with the same language.
+    text: 'Describe each arrangement using four linked layers: eligibility, contract, operation and economics. This common
+      language allows regulators and system operators to compare existing schemes, identify missing design choices and
+      specify new agreements without assuming a single national model.'
   why:
     eyebrow: Why does it matter?
-    title: Faster connection is valuable only when the conditions are transparent
-      and workable
-    text: Flexible connections can accelerate grid access, make better use of scarce
-      hosting capacity, and avoid or defer reinforcement when that is efficient. Their
-      value depends on transparent curtailment rules, predictable limits, a clear
-      pathway to firm access where relevant, and coordination with tariffs and flexibility
-      markets so that risks and incentives are not shifted unfairly.
+    title: Faster connection is valuable only when the conditions are transparent and workable
+    text: Flexible access can connect users sooner and use existing capacity more effectively. Reinforcement remains
+      the general route to firm access; permanent flexible access is relevant where the competent authority considers
+      network development inefficient. Transparent curtailment and coordination with tariffs and markets help manage
+      costs, risks and overlapping incentives.
   who:
     eyebrow: Who is affected?
     title: The agreement links system operation, regulation and the connected user
-    text: The connected system user and the system operator are the core parties,
-      but the design also affects regulators or competent authorities, balance-responsible
-      parties, aggregators and other market actors. Their responsibilities become
-      especially important when curtailment changes schedules, market positions, network
-      charges or imbalance exposure.
+    text: System operators assess network limits and define enforceable access conditions. Connected users assess the
+      value of earlier access against curtailment risk. Regulators or competent authorities establish the framework and
+      oversee fairness. Aggregators, suppliers and balance-responsible parties may need to coordinate schedules, market
+      commitments and imbalance settlement.
     where_title: Areas with limited or unavailable network capacity
-    where_text: Flexible connections are most relevant where requested firm capacity
-      cannot be offered immediately because network capacity is limited or unavailable.
-      They may be temporary while reinforcement is delivered, or remain permanent
-      where network development is not the most efficient solution. Depending on the
-      framework, generation, demand and storage can all be eligible.
+    where_text: Applicable in areas with limited or unavailable network capacity for new connections, and potentially
+      for capacity increases under the applicable framework. Temporary arrangements can bridge the period before reinforcement;
+      permanent arrangements may be appropriate where development is not the most efficient solution. Generation, demand
+      and storage are relevant asset categories.
   framework:
     eyebrow: Shared review structure
     title: Four pillars for describing flexible connection agreements
-    text: Each pillar captures a different design layer. Review the definitions first,
-      then answer the pillar questionnaire and open the GitHub discussion.
+    text: Each pillar captures a different design layer. Review the definitions first, then answer the pillar questionnaire
+      and open the GitHub discussion.
 dimensions:
 - id: fca-rationale-eligibility
   href: connection-access-right-design.html
@@ -70,14 +63,14 @@ dimensions:
 - id: fca-curtailment-operation
   href: connection-operational-interface.html
   number: '03'
-  title: Curtailment activation and operation
+  title: Activation and operation
   summary: When and how is curtailment triggered?
   link_label: Open pillar tutorial →
 - id: fca-economic-arrangements
   href: connection-curtailment-compensation.html
   number: '04'
   title: Economic arrangements
-  summary: How is curtailed energy valued and compensated?
+  summary: What is compensated, at what price, and who bears the risk?
   link_label: Open pillar tutorial →
 visual_cards: []
 feedback:
@@ -92,5 +85,5 @@ challenges: []
 final_feedback:
   eyebrow: General comments
   title: Comment on the framework as a whole
-  text: Use the general discussion for cross-pillar observations, missing dimensions,
-    implementation concerns, and interaction with other flexibility mechanisms.
+  text: Use the general discussion for cross-pillar observations, missing features, implementation concerns and interactions
+    with other mechanisms.

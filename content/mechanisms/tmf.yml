@@ -1,9 +1,9 @@
 editorial_status: approved
 hero:
-  title: Electricity System Services Market
+  title: Electricity System Services Market Framework
   statement: A changing grid needs a compass for its markets.
-  lead: A common language for describing, comparing, and improving flexibility-market designs. Review the five pillars
-    and contribute expert feedback.
+  lead: A five-pillar taxonomy for describing market architecture, coordination, optimisation, operation and network
+    representation, applicable to local flexibility markets.
   primary_button: Explore the proposal
   secondary_button: Contribute feedback
 sections:
@@ -30,8 +30,8 @@ sections:
   case-example:
     eyebrow: Illustrative case
     title: Case example — from five filled Theoretical Market Framework tables to one market-architecture view
-    text: 'A worked case shows the process: complete the five pillar tables with consistent market labels, then
-      translate them into one architecture view.'
+    text: 'A worked case shows the process: complete the five pillar tables with consistent market labels, then translate
+      them into one architecture view.'
   framework-view:
     eyebrow: The framework
     title: Five pillars for describing and designing flexibility markets
@@ -70,15 +70,14 @@ case_example:
   image_alt: Illustrative case market architecture mapped from the Theoretical Market Framework tables
   image_caption: Worked architecture produced from the five filled framework tables.
   explanation_title: How to fill the tables and translate them into the figure
-  explanation_intro: Keep the same Market 1–4 labels across all five tables. Record only known information; use
-    Additional Information for assumptions, exceptions, and pairwise conditions.
+  explanation_intro: Keep the same Market 1–4 labels across all five tables. Record only known information; use Additional
+    Information for assumptions, exceptions, and pairwise conditions.
   explanation_points:
   - '1. Pillar 1 defines each market: timing, product, location, and actors. Each market becomes a block.'
   - 2. Keep the same labels in Pillars 2–5 to describe coordination, clearing, operation, and network constraints.
   - 3. Use “Not applicable” where needed and record uncertainty in Additional Information.
   - 4. Position blocks in time using GOT/GCT/MTU and by layer using buyer, operator, and location.
-  - 5. Draw links only when coordination rules support them; use the remaining pillars to explain how the sessions
-    work.
+  - 5. Draw links only when coordination rules support them; use the remaining pillars to explain how the sessions work.
   downloads_title: Download the illustrative case
   downloads:
   - title: Case example — filled tables + figure

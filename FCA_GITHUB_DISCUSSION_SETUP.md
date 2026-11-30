@@ -1,94 +1,45 @@
-# Flexible Connection Agreement — GitHub Q&A setup
+# Flexible Connection Agreement — revised GitHub Q&A prompts (v25)
 
-Use the existing Giscus repository/category configuration. You do **not** need to generate new repo/category IDs.
+Keep existing discussion titles and Giscus configuration. In GitHub Discussions → Q&A, open each existing thread, choose Edit on its opening post, and replace the body with the corresponding questions below. Do not rename Pillar 3: its website display title is updated to Activation and operation, but the original GitHub title remains the mapping key.
 
-## One-time steps
-
-1. Open `IIT-redes/ESSMF` on GitHub.
-2. Go to **Discussions → Q&A → New discussion**.
-3. Create the four discussions below using the title **exactly as written**.
-4. Paste the corresponding questionnaire into the discussion body.
-5. Publish the discussion.
-6. The website uses Giscus mapping `specific` + strict matching, so it finds the discussion by title automatically. You do not need to paste the discussion URL into the website.
+If a discussion has not yet been created, use the exact title below.
 
 ## FCA Pillar 1 — Rationale and eligibility
 
-**Opening question**  
-Does this pillar clearly distinguish why flexible access is offered, the grid condition that makes it necessary, and who is eligible to use it?
+Does this pillar clearly distinguish the network conditions, eligibility, benefits and access regime for a flexible connection?
 
-**Please address:**
-
-1. Does the pillar clearly separate the SO's reason for offering a flexible connection (the benefit) from the technical cause that makes it necessary (the connection criteria)?
-2. After reviewing this pillar, is it clear why an SO would choose a Flexible Connection Agreement instead of reinforcement, local markets or other flexibility mechanisms and under what conditions?
-3. Are the network connection criteria (capacity, voltage level, short-circuit power, thermal limits, security criteria) clearly distinct from each other, or do some of them overlap?
+1. Does the pillar clearly separate the DSO/TSO's reason for offering a flexible connection (the benefit) from the technical cause that makes it necessary (the connection criteria)?
+2. After reviewing this pillar, is it clear why a DSO/TSO would choose a Flexible Connection Agreement instead of reinforcement, local markets or other flexibility mechanisms and under what conditions?
+3. Are the network connection criteria (capacity limit, voltage level limit, short-circuit power, thermal limits, security criteria) clearly distinct from each other, or do some of them overlap?
 4. Is the distinction between new connections and capacity increases for existing users clear and useful in this pillar?
-
-**Optional context requested from the reviewer**
-- Country / jurisdiction
-- Project, DSO or regulatory context (if shareable)
-- Current terminology used for flexible / non-firm connections
 
 ## FCA Pillar 2 — Contractual conditions
 
-**Opening question**  
-Do these contractual dimensions make the duration, curtailment exposure and cost allocation of a flexible connection sufficiently clear for users and system operators?
+Do the contractual features clearly specify firmness, duration, curtailment limits and charges?
 
-**Please address:**
-
-1. Do the options for pre-definition of curtailment (peak/off-peak, seasonality, none) cover how curtailment can be pre-defined?
-2. Should maximum curtailment be considered a contractual condition or an operational characteristic of the connection?
+1. Do the options for pre-definition of curtailment period (fixed, no predefined) cover how curtailment periods can be pre-defined?
+2. Should the curtailment limit be considered a contractual condition or an operational characteristic of the connection?
 3. Does the pillar make the difference between “Connection costs” and “Network charges” clear enough?
-4. Do the curtailment allocation options (pro-rata, LIFO, auction, proportional to congestion created) reflect how curtailment is shared among users in practice?
-
-**Optional context requested from the reviewer**
-- Country / jurisdiction
-- Project, DSO or regulatory context (if shareable)
-- Current terminology used for flexible / non-firm connections
+4. Do the curtailment allocation options (pro-rata, LIFO, auction, merit order, proportional to the congestion created) reflect how curtailment is shared among users in practice?
 
 ## FCA Pillar 3 — Curtailment activation and operation
 
-**Opening question**  
-Do the trigger, notice and activation dimensions together describe the full operational sequence of a flexible connection curtailment?
-
-**Please address:**
+Do the trigger, notification and activation features describe the operational sequence of curtailment?
 
 1. Do event type triggering activation, curtailment notification and activation mode together describe the full sequence of a curtailment event (trigger, notice, execution) or is a step missing?
-2. Do the event types (emergency, maintenance, congestion) cover all the situations in which curtailment can be triggered?
-3. Is activation mode truly independent of notification time, given that automated schemes generally allow shorter notice periods?
+2. Do the event types (emergency, maintenance, contingency, expected contingency) cover all the situations in which curtailment can be triggered?
+3. Is activation mode truly independent of curtailment notification, given that automated schemes generally allow shorter notice periods?
 4. Do you think the pillar can capture how curtailment is performed, either as a partial power limitation or as a full disconnection?
-
-**Optional context requested from the reviewer**
-- Country / jurisdiction
-- Project, DSO or regulatory context (if shareable)
-- Current terminology used for flexible / non-firm connections
 
 ## FCA Pillar 4 — Economic arrangements
 
-**Opening question**  
-Does this pillar make the allocation of curtailment value, market opportunity and financial responsibility sufficiently clear to prevent conflicting incentives?
+Does this pillar identify what is compensated, how prices are set and who bears the economic risk?
 
-**Please address:**
-
-1. Are compensation mechanisms, value stacking opportunities and imbalance responsibility independent dimensions or should some of them be merged?
-2. Does the pillar adequately capture how risks and rewards are distributed between the customer and the SO?
+1. Are compensation variable, compensation formation mechanism, value stacking opportunities and imbalance responsibility independent features or should some of them be merged?
+2. Does the pillar adequately capture how risks and rewards are distributed between the customer and the DSO/TSO?
 3. Does this pillar make it possible to identify situations where double charging or double compensation may occur?
-4. Do the compensation options (fixed, set by the local flexibility market, local-market indexed, none) cover all possible ways of compensating curtailed users?
+4. Do the compensation options (auction-based, fixed, local flexibility market-indexed, none) cover all possible ways of compensating curtailed users?
 
-**Optional context requested from the reviewer**
-- Country / jurisdiction
-- Project, DSO or regulatory context (if shareable)
-- Current terminology used for flexible / non-firm connections
+## FCA — General comments
 
-## General discussion
-
-Create one additional Q&A discussion with the exact title:
-
-`FCA — General comments`
-
-Suggested body:
-
-> Please use this discussion for cross-pillar comments, country terminology, missing dimensions, interaction with local flexibility markets, or suggestions concerning the Flexible Connection Agreement framework as a whole.
-
-## What to send back to ChatGPT
-
-If the titles are exactly the same, no links are technically required. You may still send the five GitHub Discussion URLs so the mapping can be verified.
+Keep the optional general discussion; the previously removed country/general-question questionnaire is not restored.

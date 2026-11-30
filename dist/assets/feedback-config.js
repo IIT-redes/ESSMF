@@ -50,14 +50,14 @@ window.TMF_FEEDBACK_CONFIG = {
   },
   "mechanisms": {
     "tariff-design": {
-      "label": "Tariff design",
+      "label": "Network Tariffs",
       "googleFormUrl": "#",
       "giscusTerm": "flex-tariff-design",
       "giscusCategory": "",
       "giscusCategoryId": ""
     },
     "flexibility-connection-agreement": {
-      "label": "Flexible connection agreement",
+      "label": "Flexible Connection Agreements",
       "googleFormUrl": "#",
       "giscusTerm": "flex-connection-agreement",
       "giscusCategory": "",
@@ -123,25 +123,25 @@ window.TMF_FEEDBACK_CONFIG = {
       "label": "Rationale and eligibility",
       "giscusTerm": "FCA Pillar 1 — Rationale and eligibility",
       "qnaTitle": "FCA Pillar 1 — Rationale and eligibility",
-      "qnaPrompt": "Does this pillar clearly distinguish why flexible access is offered, the grid condition that makes it necessary, and who is eligible to use it?"
+      "qnaPrompt": "Does this pillar clearly distinguish the network conditions, eligibility, benefits and access regime for a flexible connection?"
     },
     "fcaContractualConditions": {
       "label": "Contractual conditions",
       "giscusTerm": "FCA Pillar 2 — Contractual conditions",
       "qnaTitle": "FCA Pillar 2 — Contractual conditions",
-      "qnaPrompt": "Do these contractual dimensions make the duration, curtailment exposure and cost allocation of a flexible connection sufficiently clear for users and system operators?"
+      "qnaPrompt": "Do the contractual features clearly specify firmness, duration, curtailment limits and charges?"
     },
     "fcaCurtailmentOperation": {
-      "label": "Curtailment activation and operation",
+      "label": "Activation and operation",
       "giscusTerm": "FCA Pillar 3 — Curtailment activation and operation",
       "qnaTitle": "FCA Pillar 3 — Curtailment activation and operation",
-      "qnaPrompt": "Do the trigger, notice and activation dimensions together describe the full operational sequence of a flexible connection curtailment?"
+      "qnaPrompt": "Do the trigger, notification and activation features describe the operational sequence of curtailment?"
     },
     "fcaEconomicArrangements": {
       "label": "Economic arrangements",
       "giscusTerm": "FCA Pillar 4 — Economic arrangements",
       "qnaTitle": "FCA Pillar 4 — Economic arrangements",
-      "qnaPrompt": "Does this pillar make the allocation of curtailment value, market opportunity and financial responsibility sufficiently clear to prevent conflicting incentives?"
+      "qnaPrompt": "Does this pillar identify what is compensated, how prices are set and who bears the economic risk?"
     }
   },
   "giscus": {
