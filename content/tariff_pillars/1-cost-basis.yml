@@ -1,0 +1,60 @@
+num: '01'
+slug: cost-basis
+file: tariff-cost-basis.html
+anchor: tariff-cost-basis
+key: tariffPillar1
+title: Cost basis and charge structure
+subtitle: How are recognised network costs allocated and what are the charging variables?
+summary: Cost allocation, charging variables and voltage levels.
+philosophy: This pillar sets the economic basis of the tariff. It covers which network
+  costs are recovered and allocated to customers, and which billing variable they
+  are charged on. It determines whether the tariff only recovers costs or also signals
+  future network investment.
+rows:
+- dim: Cost allocation methods
+  definition: It defines how the total recognised network costs are allocated to customers.
+  options: Average costs/ LRIC + residual costs/ LRMC + residual costs
+  read: Select the method used to allocate network costs. If another method applies,
+    describe it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 11)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 7)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Charging variable
+  definition: It defines the billing variable on which the charges are based, reflecting
+    the main cost drivers.
+  options: Fixed/ Used capacity (peak-measured)/ Contracted capacity/ Physical connected
+    capacity/ Energy
+  read: Select every variable on which the tariff is charged. Multiple selection available.
+    If another variable applies, add it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 11)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 7)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Voltage level
+  definition: Defines whether tariffs vary by the part of the network where the customer
+    is connected.
+  options: EHV/ HV/ MV/ LV
+  read: Select every voltage level at which network charges differ.
+  sources:
+  - label: ACER 2025 (§6.4, pp. 78–79)
+    open: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+    download: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+    external_pdf: true
+prompts:
+- Should other options be added to “Cost allocation methods”? If yes, which ones?
+- Is the difference between "Used capacity (peak-measured)", "Contracted capacity",
+  and "Physical connected capacity" clear, or should they be explained explicitly?
+giscus: NT Pillar 1 — Cost basis and charge structure
+download_file: docs/materials/tariff/NT_Table_pillar_1.docx
+preview_image: assets/nt-pillar-1-mapping-preview.png

@@ -1,0 +1,49 @@
+num: '02'
+slug: price-granularity
+file: tariff-price-granularity.html
+anchor: tariff-price-granularity
+key: tariffPillar2
+title: Granularity of the price signal
+subtitle: How do network charges vary by location and time?
+summary: Locational and temporal granularity of network charges.
+philosophy: This pillar sets how closely the tariff reflects where and when network
+  costs arise. Higher granularity makes the tariff more cost-reflective. It also adds
+  complexity and raises the risk of overlapping with local market signals.
+rows:
+- dim: Locational granularity of charges
+  definition: It defines how the grid area is divided to allocate network charges.
+  options: System-wide (uniform)/ Market zones/ Congested areas (dynamic)/ Nodal
+  read: Select how finely charges vary by location. If another split applies, describe
+    it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 11)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 7)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Temporal granularity of charges
+  definition: It defines how time is divided to allocate network charges.
+  options: Yearly (flat)/ Seasonal / Monthly/ Time-of-use blocks/ Hourly/ Quarter-hourly
+  read: Select how finely charges vary over time. If another structure applies, describe
+    it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 11)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (pp. 7–8)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+prompts:
+- Do you agree with the proposed locational granularity options (system-wide, market
+  zones, congested areas, nodal)?
+- Which granularity matters more in your country to solve grid problems?
+- Should temporal granularity apply to all tariff components, or only to the incremental
+  part, with the residual part recovered uniformly?
+giscus: NT Pillar 2 — Granularity of the price signal
+download_file: docs/materials/tariff/NT_Table_pillar_2.docx
+preview_image: assets/nt-pillar-2-mapping-preview.png

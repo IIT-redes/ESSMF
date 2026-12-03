@@ -7,18 +7,16 @@ pdf_file: docs/materials/tmf_blank_01_entire_market_architecture.pdf
 preview_image: assets/tmf_blank_01_entire_market_architecture_preview.png
 preview_alt: Blank ready-to-fill Market architecture Theoretical Market Framework table
 pdf_label: Open / download blank PDF
-worksheet_title: Ready-to-fill Theoretical Market Framework mapping table
-worksheet_text: Use one column per market, keep the same Market 1–4 labels across all five pillar tables, and note
-  assumptions or exceptions in Additional Information.
-eyebrow: The structure of exchange
+worksheet_title: Mapping worksheet
+worksheet_text: Record the corresponding features for each sub-market using the same market identifiers across the five pillars.
+eyebrow: Electricity System Services Market · Pillar 1
 title: Market architecture
 subtitle: 'Defines the market structure: sub-markets, timing, products, location and actor roles.'
-philosophy: 'Describes the market as interacting sub-markets: what exists, when it operates, what it trades, where
-  it applies, and who participates.'
-flowchart_caption: 'Theoretical Market Framework taxonomy for market architecture: sub-markets, services/products,
-  location and actors.'
-tutorial_intro: 'Start here: these choices define the market objects that the other pillars coordinate, clear, operate,
-  and constrain.'
+philosophy: 'Describes the market as interacting sub-markets: what exists, when it operates, what it trades, where it applies,
+  and who participates.'
+flowchart_caption: 'Theoretical Market Framework taxonomy for market architecture: sub-markets, services/products, location
+  and actors.'
+tutorial_intro: Use the same sub-market identifiers when recording applicable features and options.
 tutorial_sections:
 - title: 1. Define each sub-market
   text: List the sub-markets and record GOT, GCT, MTU and market type.
@@ -35,7 +33,7 @@ tutorial_sections:
   items:
   - State eligible technologies and aggregation rules.
   - Record whether participation is optional, compulsory or hybrid.
-- title: 4. Check interoperability
+- title: 4. Record coordination considerations
   text: Use timing, location, product and actor choices to identify barriers to participation or coordination.
   items:
   - Look for timing or granularity mismatches.
@@ -88,8 +86,7 @@ feature_matrix:
 - feature: Service(s)
   subfeature: Service
   datatype: Categorical / list
-  definition: System need or action for which flexibility is procured, such as congestion management or voltage
-    control.
+  definition: System need or action for which flexibility is procured, such as congestion management or voltage control.
   meaning: State system need, not the traded product.
   references: *id001
 - feature: Product(s)

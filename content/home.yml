@@ -2,10 +2,9 @@ editorial_status: approved
 hero:
   browser_title: Flexibility Acquisition Mechanisms | Common framework
   title: Flexibility Acquisition Mechanisms | Common framework
-  philosophy: A harmonised conceptual framework and taxonomy of flexibility acquisition
-    mechanisms
-  invitation: Built on European research and project evidence, the framework maps
-    design dimensions, options and interactions for expert discussion.
+  philosophy: A harmonised conceptual framework and taxonomy of flexibility acquisition mechanisms
+  invitation: A proposed common vocabulary for describing and comparing flexibility acquisition mechanisms across countries.
+    Expert review is invited.
   primary_button: Explore the framework
   secondary_button: Compare the mechanisms
 road_intro:
@@ -18,76 +17,66 @@ road_turns:
   source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-25-339I/Bridge_Regulation_Working_Group_-_Annual_Activity_Report_2024-2025.pdf#page=28
 - key: rules
   title: Rules-based approach
-  text: Third parties must deliver a required system service without remuneration.
-    This is a non-market obligation mechanism.
+  text: Third parties must deliver a required system service without remuneration. This is a non-market obligation mechanism.
   source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
   source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
 - key: tariff
   title: Network tariffs
-  text: Time- and location-differentiated network charges encourage grid users to
-    adapt consumption or production to network needs through price signals.
+  text: Time- and location-differentiated network charges encourage grid users to adapt consumption or production to network
+    needs through price signals.
   href: pages/tariff-design.html
   link_label: Network tariffs taxonomy
   source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
   source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
 - key: connection
   title: Flexible connection agreement
-  text: An agreement between the system operator and a service provider permits reduced
-    power exchange at the connection point when required by the network operator.
-    The report primarily considers new connections.
+  text: An agreement between the system operator and a service provider permits reduced power exchange at the connection point
+    when required by the network operator. The report primarily considers new connections.
   href: pages/flexibility-connection-agreement.html
   link_label: Flexible connection agreement taxonomy
   source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
   source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
 - key: market
   title: Electricity System Services Market
-  text: Flexibility is traded in a dedicated marketplace through bids, using auction
-    or exchange arrangements that may serve local or system-wide needs.
+  text: Flexibility is traded in a dedicated marketplace through bids, using auction or exchange arrangements that may serve
+    local or system-wide needs.
   href: pages/theoretical-market-framework.html
   link_label: Electricity System Services Market Taxonomy
   source_label: BRIDGE Annual Report 2021 · Annex IV, p. 77
   source_url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-23-063I/Annual_Report_2021%3A_WG_regulation.pdf#page=77
 focus_intro:
-  title: Foundations for an Harmonised Framework for Flexibility Acquisition Mechanisms
-  text: A harmonised conceptual framework and taxonomy provides the foundation for
-    an efficient design of flexibility acquisition mechanisms, enabling a coordinated
-    implementation to maximise the value of flexibility for the electricity system.
+  title: Purpose and scope
+  text: The taxonomy describes existing arrangements using common features and options, irrespective of national terminology.
+    It is a proposal for expert review, not a prescribed mechanism or a regulatory standard.
 mechanisms_intro:
-  title: Three mechanisms in detail
-  text: Explore design dimensions, implementation options and links to supporting
-    evidence.
+  title: Flexibility acquisition mechanisms
+  text: Review the taxonomy, definitions and mapping materials for each mechanism.
 mechanism_cards:
 - href: pages/tariff-design.html
   image: assets/tariff-t2.webp
-  title: Network tariff design
-  summary: Network tariffs recover network costs and can influence withdrawals and
-    injections. Examine cost drivers, signal resolution, customer response and interactions
-    with other mechanisms.
-  link_label: Explore networ tariff taxonomy →
+  title: Network Tariffs
+  summary: Four pillars describing existing network tariff arrangements.
+  link_label: Open taxonomy →
 - href: pages/flexibility-connection-agreement.html
   image: assets/connection-f1.webp
-  title: Flexible connection agreements design
-  summary: Define firm and non-firm capacity, eligibility, curtailment conditions,
-    network charges, compensation and transition to firm access where applicable.
-  link_label: Explore Flexibile Connection Agreements taxonomy →
+  title: Flexible Connection Agreements
+  summary: Four pillars describing eligibility, contractual conditions, activation and economic arrangements.
+  link_label: Open taxonomy →
 - href: pages/theoretical-market-framework.html
   image: assets/tmf-screenshot.png
-  title: Electricity System Services Market Framework
-  summary: A five-pillar taxonomy for describing market architecture, coordination,
-    optimisation, operation and network representation, applicable to local flexibility
-    markets.
-  link_label: Explore the Electricity System Services Market Framework taxonomy →
+  title: Electricity System Services Market
+  summary: Five pillars describing market architecture, coordination, optimisation, operation and network representation.
+  link_label: Open taxonomy →
 expert_invitation:
-  title: Turn your experience into practical design guidance
-  text: Researchers, regulators, system operators and market participants are invited
-    to review definitions, identify missing options and share documented examples
-    or regulatory evidence.
+  title: Expert review
+  text: Review the definitions and options against existing arrangements. Identify equivalent national terms, missing features
+    and ambiguities; provide references where available.
   steps:
-  - Choose a mechanism
-  - Inspect its design dimensions
-  - Identify gaps or conflicts
-  - Share references or examples
-  button: Share your feedback
+  - Select a mechanism
+  - Review the features
+  - Identify differences
+  - Provide comments
+  button: Review a mechanism
 navigation:
   team: Research team
   work: Research and projects
@@ -101,13 +90,12 @@ navigation:
   - title: Electricity System Services Market
     description: Market-based procurement
 framework_reference:
-  label: Adapted from BRIDGE Regulation Working Group, Annual Activity Report 2024–2025,
-    Figure 4.4 (p. 28), © European Union 2025, CC BY 4.0. Layout and labels adapted
-    for this website.
+  label: Adapted from BRIDGE Regulation Working Group, Annual Activity Report 2024–2025, Figure 4.4 (p. 28), © European Union
+    2025, CC BY 4.0. Layout and labels adapted for this website.
   url: https://www.iit.comillas.edu/documentacion/informetecnico/IIT-25-339I/Bridge_Regulation_Working_Group_-_Annual_Activity_Report_2024-2025.pdf#page=28
 footer:
-  attribution: A contribution by Comillas Pontifical University, Institute for Reasearch
-    in Technology (IIT). Supported by the BRIDGE and BRIDGE Relay initiatives.
+  attribution: A contribution by Comillas Pontifical University, Institute for Research in Technology (IIT). Supported by
+    the BRIDGE and BRIDGE Relay initiatives.
   repository_label: GitHub repository
   repository_url: https://github.com/IIT-redes/ESSMF
 reference_directory:

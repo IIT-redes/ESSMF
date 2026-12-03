@@ -1,0 +1,8 @@
+# V33 — Shared pillar layout and Network Tariffs taxonomy
+
+- FCA and Network Tariffs use the same ESSM-style interactive framework canvas, branch lists, individual pillar panels, zoomable feature figures and detail-page structure. Each mechanism has its own visual palette: existing blue for ESSM, silver for FCA, light gold for Network Tariffs.
+- Tariff taxonomy now consists of four source-authored pillars, 10 features and nine review questions. The five source columns are preserved without inventing a data-type column. Original Word worksheets are included unchanged. The master document is used as the editable content basis, not published as a duplicate worksheet.
+- New tariff figures are descriptive visualisations of the provided feature lists, not regulatory classifications. The ACER PDF is an external reference; the ISGAN and Ormeño-Mejía PDFs are available locally in the tariff library.
+- Tariff progress has four canonical keys and a new session key (25% each); FCA and ESSM retain their previous independent state. Existing market/FCA Giscus terms remain unchanged. Four new Network Tariffs Q&A threads need to be created using NT_GITHUB_DISCUSSION_SETUP.md. Retired tariff dimension URLs redirect to the relevant current pillar or the framework.
+- Restored the original GitHub Actions deployment and validation workflows, which were absent from the V32 ZIP.
+- Build, link, worksheet identity, exact definition/question content, JavaScript and browser DOM checks were performed. Browser tests used inlined local resources and simulated storage because direct navigation is blocked in this environment. Live GitHub deployment and authentication were not tested.

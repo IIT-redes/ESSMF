@@ -7,27 +7,27 @@ pdf_file: docs/materials/tmf_blank_05_network_representation.pdf
 preview_image: assets/tmf_blank_05_network_representation_preview.png
 preview_alt: Blank ready-to-fill Network representation Theoretical Market Framework table
 pdf_label: Open / download blank PDF
-worksheet_title: Ready-to-fill Theoretical Market Framework mapping table
-worksheet_text: For each market, record the network representation and the phase(s) where constraints enter.
-eyebrow: The physics inside the market
+worksheet_title: Mapping worksheet
+worksheet_text: Record the corresponding features for each sub-market using the same market identifiers across the five pillars.
+eyebrow: Electricity System Services Market · Pillar 5
 title: Network representation
 subtitle: Defines how network constraints are represented and when they enter the market process.
-philosophy: Connects market decisions to grid physics by stating how network constraints are represented and when
-  they affect the process.
-flowchart_caption: 'Theoretical Market Framework taxonomy for network representation: representation of constraints
-  and timing of their inclusion.'
-tutorial_intro: State how physical feasibility is checked and what network information is used.
+philosophy: Connects market decisions to grid physics by stating how network constraints are represented and when they affect
+  the process.
+flowchart_caption: 'Theoretical Market Framework taxonomy for network representation: representation of constraints and timing
+  of their inclusion.'
+tutorial_intro: Use the same sub-market identifiers when recording applicable features and options.
 tutorial_sections:
-- title: 1. Choose the representation
+- title: 1. Record the representation
   text: State the market uses comprehensive grid data, partial grid data or empirical rules.
   items:
   - Describe any sensitivity or reduced-network representation in Additional Information.
 - title: 2. Place constraints in the process
-  text: 'Record when network constraints enter: procurement-area definition, prequalification, procurement, activation,
-    measurement or settlement.'
+  text: 'Record when network constraints enter: procurement-area definition, prequalification, procurement, activation, measurement
+    or settlement.'
   items:
   - Select all relevant phases.
-- title: 3. Check feasibility and burden
+- title: 3. Record representation assumptions
   text: Balance physical fidelity with data, computation and information-sharing requirements.
   items:
   - State any validation or corrective step used with simplified models.

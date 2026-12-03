@@ -7,17 +7,16 @@ pdf_file: docs/materials/tmf_blank_04_market_operation.pdf
 preview_image: assets/tmf_blank_04_market_operation_preview.png
 preview_alt: Blank ready-to-fill Market operation Theoretical Market Framework table
 pdf_label: Open / download blank PDF
-worksheet_title: Ready-to-fill Theoretical Market Framework mapping table
-worksheet_text: For each market, record remuneration, clearing type, procurement frequency, minimum bid size, and
-  bid structure.
-eyebrow: The procedure of trust
+worksheet_title: Mapping worksheet
+worksheet_text: Record the corresponding features for each sub-market using the same market identifiers across the five pillars.
+eyebrow: Electricity System Services Market · Pillar 4
 title: Market operation
 subtitle: 'Defines the operating rules of each sub-market: payment, clearing, frequency and bid properties.'
 philosophy: 'Describes the practical operating rules: payment, what is remunerated, clearing mode, procurement frequency,
   and bid properties.'
-flowchart_caption: 'Theoretical Market Framework taxonomy for market operation: remuneration, clearing, procurement
-  frequency and bid properties.'
-tutorial_intro: Record the rules participants face in each market.
+flowchart_caption: 'Theoretical Market Framework taxonomy for market operation: remuneration, clearing, procurement frequency
+  and bid properties.'
+tutorial_intro: Use the same sub-market identifiers when recording applicable features and options.
 tutorial_sections:
 - title: 1. Define remuneration
   text: Record payment rule and whether availability, activation or both are remunerated.

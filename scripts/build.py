@@ -3,6 +3,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 import shutil, yaml, json, re
 from shared_editorial import harmonise
+from refine_editorial import refine
+from mechanism_layout import apply as apply_mechanism_layout
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'site_src'; CONTENT=ROOT/'content'; DIST=ROOT/'dist'
@@ -168,6 +170,13 @@ def patch_home():
       </div>
     </section>'''
     s.select_one('#mechanism-road').replace_with(frag(html))
+    # Embed the complete diagram stylesheet so a cached/older shared CSS file
+    # cannot turn the framework into an unstyled list of headings.
+    for old_style in s.select('style#framework-layout-v29'):
+        old_style.decompose()
+    layout = s.new_tag('style', id='framework-layout-v29')
+    layout.string = (SRC/'assets/framework-v29.css').read_text(encoding='utf-8')
+    s.head.append(layout)
     f=d['focus_intro']; s.select_one('#philosophy').replace_with(frag(f'<section class="section-pad mechanism-philosophy focus-rationale-section" id="philosophy"><div class="section-heading"><h2>{e(f["title"])}</h2><p>{e(f["text"])}</p></div></section>'))
     m=s.select_one('#mechanisms'); mi=d['mechanisms_intro']; head=m.select_one('.section-heading'); head.clear()
     head.append(frag(f'<h2>{e(mi["title"])}</h2><p>{e(mi["text"])}</p>'))
@@ -248,6 +257,12 @@ def patch_mechanism(key):
         if ps: set_text(ps[0],who.get('where_text'))
     for el,item in zip(s.select('#framework .dimension-card'),d['dimensions']):
         el['href']=item['href']; el['id']=item['id']; set_text(el.find('span'),item['number']); set_text(el.find('h3'),item['title']); set_text(el.find('p'),item['summary']); set_text(el.find('small'),item['link_label'])
+    if key=='tariff':
+        # The two illustrative cards were retired; do not retain stale template cards.
+        for el in s.select('.evidence-gallery .visual-card'):
+            if text(el.find('h3')) in ('Cost allocation','Response to price signals'): el.decompose()
+        for gallery in s.select('.evidence-gallery'):
+            if not gallery.select_one('.visual-card'): gallery.decompose()
     for el,item in zip(s.select('.visual-card'),d.get('visual_cards',[])):
         set_text(el.find('h3'),item['title']); set_text(el.find('p'),item['text']); img=el.find('img');
         if img and item.get('image'): img['src']=asset_path(item['image'],1)
@@ -280,8 +295,8 @@ def patch_tmf():
         qbox=sec.select_one('.pillar-review-question')
         if qbox:
             qbox.clear()
-            strong=s.new_tag('strong'); strong.string='Review this pillar in context'; qbox.append(strong)
-            ptxt=s.new_tag('p'); ptxt.string='Read the definitions and data-entry table first, then leave your feedback on the pillar page.'; qbox.append(ptxt)
+            strong=s.new_tag('strong'); strong.string='Pillar review'; qbox.append(strong)
+            ptxt=s.new_tag('p'); ptxt.string='Review the definitions and options on the pillar page.'; qbox.append(ptxt)
             a=s.new_tag('a',attrs={'class':'button primary pillar-feedback-gateway','href':f"{pd.get('file',item['id']+'.html')}#pillar-feedback"})
             a.string='Leave feedback'; qbox.append(a)
         # Main page no longer hosts discussion widgets or the three feedback controls.
@@ -600,6 +615,8 @@ def build_feedback_config():
     d=load('feedback.yml'); obj={'githubHubUrl':d['general']['github_hub_url'],'pollUrl':d['general']['poll_url'],'uploadUrl':d['general']['upload_url'],'generalFeedbackUrl':d['general']['general_feedback_url'],'generalGiscusTerm':d['general'].get('general_giscus_term','Theoretical Market Framework — General comments')}
     obj['feedbackPages']={x['key']:{'label':x['label'],'googleFormUrl':x['form_url'],'giscusTerm':x['giscus_term'],'giscusCategory':x.get('giscus_category',''),'giscusCategoryId':x.get('giscus_category_id','')} for x in d['dimension_pages']}
     obj['mechanisms']={x['key']:{'label':x['label'],'googleFormUrl':x['form_url'],'giscusTerm':x['giscus_term'],'giscusCategory':x.get('giscus_category',''),'giscusCategoryId':x.get('giscus_category_id','')} for x in d['mechanisms']}
+    # Existing discussions use an exact numeric mapping; other channels retain their current terms.
+    obj['discussionNumbers']={x['giscus_term']:int(x['giscus_number']) for x in d['dimension_pages']+d['mechanisms'] if x.get('giscus_number') and int(x['giscus_number'])>0}
     obj['sections']={x['key']:{'label':x['label'],'googleFormUrl':x.get('form_url','#'),'pollUrl':x.get('poll_url','#'),'pollTitle':x.get('poll_title',''),'giscusTerm':x.get('qna_term') or x.get('giscus_term') or x['key'],'qnaTitle':x.get('qna_title',''),'qnaPrompt':x.get('qna_prompt','')} for x in d['tmf_sections']}
     obj['fcaSections']={x['key']:{'label':x['label'],'giscusTerm':x.get('qna_term') or x.get('giscus_term') or x['key'],'qnaTitle':x.get('qna_title',''),'qnaPrompt':x.get('qna_prompt','')} for x in d.get('fca_sections',[])}
     g=d['giscus']; obj['giscus']={'enabled':bool(g['enabled']),'repo':g['repo'],'repoId':g['repo_id'],'category':g['category'],'categoryId':g['category_id'],'theme':g['theme'],'lang':g['lang'],'mapping':g.get('mapping','specific'),'strict':str(g.get('strict','1')),'reactionsEnabled':str(g.get('reactions_enabled','1')),'emitMetadata':str(g.get('emit_metadata','0')),'inputPosition':g.get('input_position','top'),'loading':g.get('loading','lazy')}
@@ -612,6 +629,10 @@ def main():
     for page in sorted(DIST.rglob('*.html')):
         soup=BeautifulSoup(page.read_text(encoding='utf-8'),'html.parser')
         harmonise(soup,page,load('home.yml'))
+        refine(soup,page,load('feedback.yml'))
         save(soup,page)
+    apply_mechanism_layout(ROOT,DIST)
+    from framework_context import apply as apply_framework_context
+    apply_framework_context(ROOT,DIST)
     print(f'Built site at {DIST}')
 if __name__=='__main__': main()

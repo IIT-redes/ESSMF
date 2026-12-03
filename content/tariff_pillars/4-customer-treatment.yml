@@ -1,0 +1,68 @@
+num: '04'
+slug: customer-treatment
+file: tariff-customer-treatment.html
+anchor: tariff-customer-treatment
+key: tariffPillar4
+title: Customer treatment
+subtitle: How are charges differentiated across users, directions of exchange and
+  access firmness?
+summary: Customer differentiation, symmetry of charges and access firmness.
+philosophy: This pillar sets whether network charges differ across customer types,
+  between withdrawal and injection, and between firm and flexible access. It affects
+  equity and technology neutrality. It can create an uneven playing field when combined
+  with other mechanisms.
+rows:
+- dim: Customer differentiation
+  definition: It defines whether charges are uniform across all users, differ by technology,
+    by customer category within the same voltage level, or apply a specific tariff
+    regime to some users.
+  options: Uniform for all users/ According to technology (EV, RES,…)/ Customer category
+    (household, industry…)/ Specific regime (prosumers, storage…)
+  read: Select how customers are differentiated. If another criterion applies, describe
+    it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 12)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 8)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Symmetry of charges
+  definition: It specifies whether only withdrawals are charged, whether withdrawals
+    and injections are charged at different rates, or whether the charge is symmetric
+    (same magnitude, opposite sign).
+  options: Withdrawal only/ Withdrawal and injection, different charges/ Symmetric
+    (same charge, opposite sign)
+  read: Select how withdrawal and injection are charged. If another scheme applies,
+    describe it under "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 12)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 8)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Access firmness
+  definition: It defines whether users with a flexible connection agreement pay the
+    same network charge as users with firm access.
+  options: No differentiation/ Reduced network charge/ Flexible capacity not charged/
+    Case-by-case (bilateral)
+  read: Select how flexible access is treated in network charges. If another treatment
+    applies, describe it under "Other".
+  sources:
+  - label: ACER 2025 (§5.4, pp. 53–54, Fig. 18)
+    open: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+    download: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+    external_pdf: true
+prompts:
+- Do the options for 'Customer differentiation' cover all relevant cases, or would
+  you add others? Which ones?
+- Do the options for 'Access firmness' cover how flexible connections are treated
+  in network charges in your country?
+giscus: NT Pillar 4 — Customer treatment
+download_file: docs/materials/tariff/NT_Table_pillar_4.docx
+preview_image: assets/nt-pillar-4-mapping-preview.png

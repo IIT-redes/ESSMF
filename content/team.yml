@@ -1,16 +1,14 @@
 editorial_status: approved
 eyebrow: Research team
-title: A research team connecting market design, regulation, and power-system operation
-intro: We develop structured ways to compare flexibility acquisition mechanisms and invite expert scrutiny before
-  concepts become institutional or digital designs.
+title: Research team
+intro: Institute for Research in Technology (IIT), Comillas Pontifical University.
 team_image: ''
 members:
 - initials: MT
   name: Matteo Troncia
   role: Research Assistant Professor · Area Coordinator
   program: Distributed Resources, Networks and Flexibility
-  bio: Research leadership in electricity-market design, distribution-system flexibility, system services, and TSO–DSO/regulatory
-    coordination.
+  bio: Research on electricity-market design, distribution-system flexibility, system services, and TSO–DSO/regulatory coordination.
   email: matteo.troncia@iit.comillas.edu
   profile_url: https://www.iit.comillas.edu/personas/mtroncia
   photo_url: https://www.iit.comillas.edu/personas/resources/images/personal/fotos/2787.jpg
@@ -18,8 +16,8 @@ members:
   name: Dr. José Pablo Chaves Ávila
   role: Associate Professor · Deputy Director, IIT
   program: Distributed Resources, Networks and Flexibility
-  bio: Research and leadership across electricity regulation, flexibility markets, distributed resources, TSO–DSO
-    coordination, and European energy-system innovation.
+  bio: Research on electricity regulation, flexibility markets, distributed resources, TSO–DSO coordination, and European
+    energy-system innovation.
   email: jose.chaves@iit.comillas.edu
   profile_url: https://www.iit.comillas.edu/personas/jchaves
   photo_url: https://www.iit.comillas.edu/personas/resources/images/personal/fotos/2322.jpg
@@ -27,8 +25,7 @@ members:
   name: Sajjad Solat
   role: Postdoctoral Researcher
   program: Distributed Resources, Networks and Flexibility
-  bio: Research on flexibility acquisition, local markets, network-aware coordination, computational frameworks,
-    and interactive expert-review platforms.
+  bio: Research on flexibility acquisition, local markets, network-aware coordination, and computational frameworks.
   email: ssolat@comillas.edu
   profile_url: https://www.iit.comillas.edu/personas/ssolat
   photo_url: https://www.iit.comillas.edu/personas/resources/images/personal/fotos/3315.jpg
@@ -36,8 +33,8 @@ members:
   name: Donatello Scarfiello
   role: Doctoral Candidate · Research Assistant
   program: Distributed Resources, Networks and Flexibility
-  bio: Research on distributed energy resources, power-system flexibility, and energy-market analysis, with prior
-    industry experience in portfolio optimisation and short-term energy markets.
+  bio: Research on distributed energy resources, power-system flexibility, and energy-market analysis, with prior industry
+    experience in portfolio optimisation and short-term energy markets.
   email: dscarfiello@comillas.edu
   profile_url: https://www.iit.comillas.edu/personas/dscarfiello
   photo_url: https://www.iit.comillas.edu/personas/resources/images/personal/fotos/3053.jpg

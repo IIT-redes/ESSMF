@@ -2,130 +2,164 @@ editorial_status: approved
 key: tariff
 file: tariff-design.html
 hero:
-  eyebrow: Implicit flexibility through network-use price signals
-  title: Network tariff design
-  philosophy: A network tariff is a price signal about when, where, and how grid capacity is used.
-  lead: Network tariffs recover network costs and can influence withdrawals and injections. Examine cost drivers, signal
-    resolution, customer response and interactions with other mechanisms.
-  primary_button: Understand the mechanism
-  secondary_button: Challenge the proposal
+  eyebrow: Implicit mechanism
+  title: Network Tariffs
+  philosophy: Network charges and incentives for network use
+  lead: Four pillars for describing and comparing network tariff arrangements.
+  primary_button: View the four pillars
+  secondary_button: Expert review
 sections:
   overview:
-    eyebrow: Overview and orientation
-    title: Tariffs acquire flexibility indirectly
-    text: 'Tariffs acquire flexibility indirectly: they change routine consumption, charging, storage, and injection
-      decisions rather than buying a specific activation.'
+    eyebrow: Scope
+    title: Network tariffs and network use
+    text: Network tariffs determine how recognised network costs are recovered from system users through charges
+      for network access and use. Article 18 of Regulation (EU) 2019/943 establishes cost-reflectivity, transparency
+      and non-discrimination as core charging principles, while also recognising network security and flexibility.
+      The network tariff is distinct from the energy price and from a payment for an explicitly procured flexibility
+      service. A differentiated charge may influence injection or withdrawal through the financial consequences
+      of network use. This taxonomy describes the charging arrangements and their parameters, including uniform
+      charges, rather than assuming that every tariff provides a dynamic flexibility signal.
+    references:
+    - label: Regulation (EU) 2019/943 · Article 18
+      url: https://eur-lex.europa.eu/eli/reg/2019/943/2024-07-16/eng
+    - label: ACER · Network tariffs
+      url: https://www.acer.europa.eu/electricity/infrastructure/network-tariffs
   idea:
-    eyebrow: Our proposal
-    title: Evaluate the tariff as a chain from network need to customer response
-    text: ''
+    eyebrow: Purpose
+    title: Common description of network tariff arrangements
+    text: The proposed taxonomy separates the economic basis of network charges from the spatial and temporal detail
+      of their application. ACER’s 2025 report distinguishes tariff basis, cost allocation, locational signals,
+      flexible connection agreements and differentiated treatment of network users. The four pillars organise these
+      subjects alongside price setting and measurement intervals. In particular, the charging variable, temporal
+      granularity of charges and temporal granularity of measurements are recorded separately. This avoids treating
+      a capacity-based charge, a time-of-use charge and a short metering interval as equivalent concepts. The purpose
+      is to compare documented arrangements even when their national tariff names differ, not to recommend a single
+      charging methodology.
+    references:
+    - label: ACER 2025 · Chapters 5–6
+      url: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+    - label: ISGAN WG9 / BRIDGE · Table 1
+      url: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
   why:
-    eyebrow: Why it matters
-    title: A poorly coordinated tariff can solve one problem and create another
-    text: A tariff can reduce one peak but shift another, distort baselines, or burden users who cannot respond. Test
-      both network value and distributional impact.
+    eyebrow: Regulatory context
+    title: Principles for network charges
+    text: Article 18(1)–(2) of Regulation (EU) 2019/943 requires charges to reflect relevant efficient network costs
+      and tariff methodologies to provide appropriate incentives for efficient system operation and investment.
+      Under Article 18(7), distribution tariffs may include connection capacity elements and differentiation by
+      consumption or generation profile. Where smart metering has been deployed, regulatory authorities must consider
+      time-differentiated network tariffs, with introduction where appropriate. Article 18(8) also addresses the
+      eligibility of relevant system operator costs and incentives for cost-efficient network development and operation,
+      including service procurement. These provisions establish the regulatory context; they do not prescribe any
+      of the four pillars or require a particular temporal or locational tariff option.
+    references:
+    - label: Regulation (EU) 2019/943 · Article 18(1), (2), (7) and (8)
+      url: https://eur-lex.europa.eu/eli/reg/2019/943/2024-07-16/eng
   who:
-    eyebrow: Who is affected?
-    title: A multi-actor design
-    text: ''
-    where_title: Recurring, measurable network patterns
-    where_text: Best suited to recurring, measurable network patterns where customers have enough information and controllability
-      to respond.
+    eyebrow: Actors
+    title: Roles and responsibilities
+    text: National regulatory authorities fix or approve transmission and distribution tariffs, their methodologies,
+      or both, under Article 59(1)(a) of Directive (EU) 2019/944. System operators apply the relevant methodology
+      and provide the cost and network information required by the applicable national process. Network users are
+      the parties exposed to the charges; the billing arrangements may also involve suppliers or other designated
+      actors. Metering and access to measurement data are relevant to the calculation and verification of charges.
+      Article 23 of the Directive covers access to customer data by eligible parties. The mapping should identify
+      the actor responsible for each function, distinguishing regulatory approval from tariff application and billing.
+    references:
+    - label: Directive (EU) 2019/944 · Articles 23 and 59
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: ACER · Tariff setting process
+      url: https://www.acer.europa.eu/electricity/infrastructure/network-tariffs
+    where_title: Application to existing tariff arrangements
+    where_text: The taxonomy can describe transmission and distribution network tariffs, with particular attention
+      to distribution-level arrangements for generation, demand and storage. Article 18(7) addresses use of the
+      distribution network, including by active customers. A description should record the applicable country, system
+      operator, voltage level, customer category, tariff components and effective period. Where separate charges
+      apply to injection and withdrawal, or to firm and flexible access, those conditions should be recorded explicitly.
+      ACER’s analysis of national practices provides a reference for comparing these differences. A common classification
+      does not establish that all options are legally available in every jurisdiction; the applicable tariff decision
+      and national rules remain the primary evidence.
+    where_references:
+    - label: Regulation (EU) 2019/943 · Article 18
+      url: https://eur-lex.europa.eu/eli/reg/2019/943/2024-07-16/eng
+    - label: ACER 2025 · Sections 5.4–5.5 and 6.4
+      url: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
   framework:
-    eyebrow: Shared review structure
-    title: Review dimensions
-    text: Open a dimension to review its design choices and leave focused feedback.
+    eyebrow: Taxonomy
+    title: Four pillars of Network Tariffs
+    text: The four pillars describe distinct aspects of a network tariff arrangement. Cost basis and charge structure
+      identifies the allocation method, charging variable and voltage level. Granularity of the price signal records
+      locational and temporal differentiation. Price updating and metering separates the point at which prices are
+      set from the interval at which usage is measured. Customer treatment describes differentiation across user
+      categories, directions of exchange and access firmness. Together these features provide a common format for
+      comparing documented tariff structures. The categories are proposed descriptive options, informed by ACER
+      and ISGAN terminology, rather than an exhaustive or legally prescribed list. Select a pillar to review its
+      definitions, mapping worksheet and expert questions.
+    references:
+    - label: ISGAN WG9 / BRIDGE · Table 1
+      url: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    - label: ACER 2025 · National tariff practices
+      url: https://www.acer.europa.eu/sites/default/files/documents/Reports/2025-ACER-Electricity-Network-Tariff-Practices.pdf
+  mapping:
+    eyebrow: Mapping guidance
+    title: Mapping existing tariff arrangements
+    text: Select a published tariff schedule and the regulatory decision or methodology that governs it. Identify
+      each tariff or tariff component consistently in the four mapping worksheets. For example, an arrangement may
+      specify a charge based on measured peak demand, differentiated time-of-use blocks and a stated measurement
+      interval. Record these under the charging variable, temporal granularity of charges and temporal granularity
+      of measurements respectively, rather than inferring one from another. Then record the applicable customer
+      category and the treatment of injection, withdrawal and access firmness. This is an illustration of the mapping
+      method, not an actual national tariff or a recommendation about which options should be adopted.
+    references:
+    - label: ISGAN WG9 / BRIDGE · Network tariff dimensions, Table 1
+      url: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    - label: ACER · Network tariff repository and methodologies
+      url: https://www.acer.europa.eu/electricity/infrastructure/network-tariffs
 dimensions:
-- id: tariff-cost-driver
-  href: tariff-network-cost-driver.html
+- id: tariff-cost-basis
+  href: tariff-cost-basis.html
   number: '01'
-  title: Network cost driver
-  summary: What physical and economic network cost should the tariff represent?
-  link_label: Open detailed review page →
-- id: tariff-resolution
-  href: tariff-temporal-locational-resolution.html
+  title: Cost basis and charge structure
+  summary: How are recognised network costs allocated and what are the charging variables?
+  link_label: Open pillar →
+- id: tariff-price-granularity
+  href: tariff-price-granularity.html
   number: '02'
-  title: Temporal and locational resolution
-  summary: How precisely should the tariff identify when and where network use is costly?
-  link_label: Open detailed review page →
-- id: tariff-response
-  href: tariff-response-capability.html
+  title: Granularity of the price signal
+  summary: How do network charges vary by location and time?
+  link_label: Open pillar →
+- id: tariff-price-updating-metering
+  href: tariff-price-updating-metering.html
   number: '03'
-  title: Response capability
-  summary: Can the exposed customers change consumption or injection in the required way?
-  link_label: Open detailed review page →
-- id: tariff-fairness
-  href: tariff-fairness-protection.html
+  title: Price updating and metering
+  summary: When are charges set and how is network use measured?
+  link_label: Open pillar →
+- id: tariff-customer-treatment
+  href: tariff-customer-treatment.html
   number: '04'
-  title: Fairness and protection
-  summary: How should costs, benefits, risks, and opportunities be distributed?
-  link_label: Open detailed review page →
-- id: tariff-coordination
-  href: tariff-coordination-signals.html
-  number: '05'
-  title: Coordination with other signals
-  summary: How should tariffs coexist with retail prices, balancing, local markets, and connection conditions?
-  link_label: Open detailed review page →
-- id: tariff-performance
-  href: tariff-evidence-performance.html
-  number: '06'
-  title: Evidence and performance
-  summary: How will the tariff be tested, monitored, and revised after implementation?
-  link_label: Open detailed review page →
+  title: Customer treatment
+  summary: How are charges differentiated across users, directions of exchange and access firmness?
+  link_label: Open pillar →
 visual_cards:
-- title: The customer interface
-  text: Bills and charging structures turn network design into a customer signal.
+- title: Charging arrangements
+  text: Charging variables and billing periods.
   image: ../assets/tariff-t2.webp
-- title: A changing resource base
-  text: Renewables, EVs, storage, and electrification reshape network costs.
+- title: System users and resources
+  text: Generation, demand and storage connected to the network.
   image: ../assets/tariff-t3.webp
-- title: Network context
-  text: The same tariff can have different value across locations and grid conditions.
+- title: Network conditions
+  text: Network constraints and cost drivers.
   image: ../assets/tariff-t4.webp
-- title: Distributional outcomes
-  text: Tariff choices can shift costs and benefits across customer groups.
-  image: ../assets/tariff-t5.webp
-- title: Behavioural response
-  text: Response depends on incentives, automation, and practical constraints.
-  image: ../assets/tariff-t6.webp
 feedback:
-  eyebrow: Feedback environment
-  title: Which boundary conditions make tariff design a credible DSO mechanism?
-  text: ''
+  eyebrow: Review procedure
+  title: Expert review
+  text: Review the four pillars against documented network tariff arrangements. Identify missing or ambiguous definitions
+    and options.
 challenge_intro:
-  eyebrow: Interactive stakeholder challenge
-  title: Four perspectives that should not be collapsed into one
-  text: Open a stakeholder card to test the design from that perspective.
-challenges:
-- id: challenge-dso
-  title: DSO lens
-  question: Can the tariff demonstrably reduce the network need at the relevant place and time?
-  prompts:
-  - What network state triggers the signal?
-  - How is avoided reinforcement or congestion quantified?
-  - Could rebound create a new peak?
-- id: challenge-regulator
-  title: Regulatory lens
-  question: How far can cost-reflectivity go before affordability and predictability are undermined?
-  prompts:
-  - Which customers can realistically respond?
-  - Should vulnerable or inflexible customers be protected?
-  - How frequently may tariff parameters change?
-- id: challenge-market
-  title: Aggregator and retailer lens
-  question: Can the network tariff coexist with wholesale, balancing, and local-market signals?
-  prompts:
-  - Which signal has operational priority?
-  - Can aggregators forecast the tariff exposure?
-  - Could tariff response reduce market liquidity?
-- id: challenge-customer
-  title: Customer and FSP lens
-  question: Is the tariff understandable, actionable, and worth responding to?
-  prompts:
-  - What automation is required?
-  - How are benefits and risks communicated?
-  - Does the response lower the total bill or merely shift cost?
+  eyebrow: Cross-cutting review
+  title: Questions by actor
+  text: ''
+challenges: []
 final_feedback:
-  eyebrow: Final contribution
-  title: General comments and supporting material
-  text: Share relevant regulatory examples, studies, data, or implementation lessons.
+  eyebrow: Cross-dimension review
+  title: General comments
+  text: Comment on terminology or interactions across the four pillars.

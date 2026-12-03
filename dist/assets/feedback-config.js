@@ -5,45 +5,31 @@ window.TMF_FEEDBACK_CONFIG = {
   "generalFeedbackUrl": "#",
   "generalGiscusTerm": "Theoretical Market Framework — General comments",
   "feedbackPages": {
-    "tariff-coordination": {
-      "label": "Coordination with other signals",
+    "tariffPillar1": {
+      "label": "Cost basis and charge structure",
       "googleFormUrl": "#",
-      "giscusTerm": "tariff-coordination",
+      "giscusTerm": "NT Pillar 1 — Cost basis and charge structure",
       "giscusCategory": "",
       "giscusCategoryId": ""
     },
-    "tariff-performance": {
-      "label": "Evidence and performance",
+    "tariffPillar2": {
+      "label": "Granularity of the price signal",
       "googleFormUrl": "#",
-      "giscusTerm": "tariff-performance",
+      "giscusTerm": "NT Pillar 2 — Granularity of the price signal",
       "giscusCategory": "",
       "giscusCategoryId": ""
     },
-    "tariff-fairness": {
-      "label": "Fairness and protection",
+    "tariffPillar3": {
+      "label": "Price updating and metering",
       "googleFormUrl": "#",
-      "giscusTerm": "tariff-fairness",
+      "giscusTerm": "NT Pillar 3 — Price updating and metering",
       "giscusCategory": "",
       "giscusCategoryId": ""
     },
-    "tariff-cost-driver": {
-      "label": "Network cost driver",
+    "tariffPillar4": {
+      "label": "Customer treatment",
       "googleFormUrl": "#",
-      "giscusTerm": "tariff-cost-driver",
-      "giscusCategory": "",
-      "giscusCategoryId": ""
-    },
-    "tariff-response": {
-      "label": "Response capability",
-      "googleFormUrl": "#",
-      "giscusTerm": "tariff-response",
-      "giscusCategory": "",
-      "giscusCategoryId": ""
-    },
-    "tariff-resolution": {
-      "label": "Temporal and locational resolution",
-      "googleFormUrl": "#",
-      "giscusTerm": "tariff-resolution",
+      "giscusTerm": "NT Pillar 4 — Customer treatment",
       "giscusCategory": "",
       "giscusCategoryId": ""
     }
@@ -70,6 +56,13 @@ window.TMF_FEEDBACK_CONFIG = {
       "giscusCategory": "",
       "giscusCategoryId": ""
     }
+  },
+  "discussionNumbers": {
+    "NT Pillar 1 — Cost basis and charge structure": 16,
+    "NT Pillar 2 — Granularity of the price signal": 17,
+    "NT Pillar 3 — Price updating and metering": 18,
+    "NT Pillar 4 — Customer treatment": 19,
+    "flex-tariff-design": 20
   },
   "sections": {
     "marketArchitecture": {

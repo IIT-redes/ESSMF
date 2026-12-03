@@ -1,8 +1,7 @@
 editorial_status: approved
 eyebrow: Research and projects
-title: Selected European project experience
-intro: Selected European projects showing the team’s experience in flexibility, market design, coordination, and
-  power-system innovation.
+title: Research and projects
+intro: Selected European research projects involving members of the team.
 projects:
 - acronym: BeFlexible
   title: BOOSTING ENGAGEMENT TO INCREASE FLEXIBILITY
@@ -10,8 +9,8 @@ projects:
   grant: '101075438'
   period: 2022–2026
   people: Matteo Troncia · José Pablo Chaves Ávila
-  relevance: Large-scale flexibility demonstrations, DSO–TSO cooperation, interoperable smart-grid operation, regulatory
-    frameworks, and efficient flexibility mechanisms.
+  relevance: Large-scale flexibility demonstrations, DSO–TSO cooperation, interoperable smart-grid operation, regulatory frameworks,
+    and efficient flexibility mechanisms.
   url: https://cordis.europa.eu/project/id/101075438
 - acronym: OneNet
   title: One network for Europe
@@ -19,8 +18,8 @@ projects:
   grant: '957739'
   period: 2020–2024
   people: Matteo Troncia · José Pablo Chaves Ávila
-  relevance: Pan-European TSO–DSO coordination, harmonised system-service markets, flexibility products, market
-    architecture, scalability, and replicability.
+  relevance: Pan-European TSO–DSO coordination, harmonised system-service markets, flexibility products, market architecture,
+    scalability, and replicability.
   url: https://cordis.europa.eu/project/id/957739
 - acronym: EUniversal
   title: Market enabling interface to unlock flexibility solutions for smarter distribution grids
@@ -28,8 +27,8 @@ projects:
   grant: '864334'
   period: 2020–2023
   people: Matteo Troncia · José Pablo Chaves Ávila
-  relevance: Market-oriented flexibility services, active distribution-system management, interoperability, and
-    the Universal Market Enabling Interface linking grids and markets.
+  relevance: Market-oriented flexibility services, active distribution-system management, interoperability, and the Universal
+    Market Enabling Interface linking grids and markets.
   url: https://cordis.europa.eu/project/id/864334
 - acronym: CoordiNet
   title: Large-scale TSO–DSO coordination for reliable and efficient grid-service procurement
@@ -37,8 +36,8 @@ projects:
   grant: '824414'
   period: 2019–2022
   people: Matteo Troncia · José Pablo Chaves Ávila
-  relevance: TSO–DSO coordination, standardised system-service products, market platforms, demonstrators, and scalable
-    flexibility-market design.
+  relevance: TSO–DSO coordination, standardised system-service products, market platforms, demonstrators, and scalable flexibility-market
+    design.
   url: https://cordis.europa.eu/project/id/824414
 - acronym: eFORT
   title: Establishment of a framework for transforming current EPES into a more resilient, reliable and secure system
@@ -54,6 +53,6 @@ projects:
   grant: '101235482'
   period: 2025–2029
   people: Matteo Troncia
-  relevance: Open instruments for solar and energy-community participation across Europe and the Mediterranean,
-    extending flexibility and consumer-centric market experience.
+  relevance: Open instruments for solar and energy-community participation across Europe and the Mediterranean, extending
+    flexibility and consumer-centric market experience.
   url: https://cordis.europa.eu/project/id/101235482

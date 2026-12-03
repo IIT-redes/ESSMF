@@ -1,574 +1,958 @@
 media:
-  - name: images
-    label: Website images
-    input: site_src/assets
-    output: /assets
-    extensions: [png, jpg, jpeg, webp, svg]
-    rename: safe
-  - name: documents
-    label: References and tools
-    input: site_src/docs/materials
-    output: /docs/materials
-    categories: [document]
-    rename: safe
-
+- name: images
+  label: Website images
+  input: site_src/assets
+  output: /assets
+  extensions:
+  - png
+  - jpg
+  - jpeg
+  - webp
+  - svg
+  rename: safe
+- name: documents
+  label: References and tools
+  input: site_src/docs/materials
+  output: /docs/materials
+  categories:
+  - document
+  rename: safe
 settings:
   content:
     merge: true
   commit:
     identity: user
     templates:
-      create: "content: create {path}"
-      update: "content: update {path}"
-      delete: "content: delete {path}"
-      rename: "content: rename {oldPath} to {newPath}"
-
+      create: 'content: create {path}'
+      update: 'content: update {path}'
+      delete: 'content: delete {path}'
+      rename: 'content: rename {oldPath} to {newPath}'
 actions:
-  - name: validate-site
-    label: Validate website content
-    workflow: validate-content.yml
-    ref: current
-
+- name: validate-site
+  label: Validate website content
+  workflow: validate-content.yml
+  ref: current
 components:
+  context_references:
+    type: object
+    list: true
+    fields:
+    - name: label
+      type: string
+    - name: url
+      type: string
+  mechanism_context:
+    type: object
+    fields:
+    - name: eyebrow
+      type: string
+    - name: title
+      type: string
+    - name: text
+      type: text
+    - name: references
+      component: context_references
   editorial_status:
     type: select
     label: Editorial status
     options:
       values:
-        - { name: draft, label: Draft }
-        - { name: review, label: Ready for review }
-        - { name: approved, label: Approved }
+      - name: draft
+        label: Draft
+      - name: review
+        label: Ready for review
+      - name: approved
+        label: Approved
   intro_section:
     type: object
     fields:
-      - { name: eyebrow, label: Small heading, type: string }
-      - { name: title, label: Main heading, type: string }
-      - { name: text, label: Explanation, type: text }
-
+    - name: eyebrow
+      label: Small heading
+      type: string
+    - name: title
+      label: Main heading
+      type: string
+    - name: text
+      label: Explanation
+      type: text
 content:
-  - name: homepage
-    label: Homepage
-    type: file
-    path: content/home.yml
-    format: yaml
+- name: homepage
+  label: Homepage
+  type: file
+  path: content/home.yml
+  format: yaml
+  fields:
+  - name: editorial_status
+    component: editorial_status
+  - name: navigation
+    type: object
     fields:
-      - { name: editorial_status, component: editorial_status }
-      - name: navigation
-        type: object
-        fields:
-          - { name: team, type: string }
-          - { name: work, type: string }
-          - { name: mechanisms, type: string }
-          - { name: resources, type: string }
-          - name: submenus
-            type: object
-            list: true
-            fields:
-              - { name: title, type: string }
-              - { name: description, type: string }
+    - name: team
+      type: string
+    - name: work
+      type: string
+    - name: mechanisms
+      type: string
+    - name: resources
+      type: string
+    - name: submenus
+      type: object
+      list: true
+      fields:
+      - name: title
+        type: string
+      - name: description
+        type: string
+  - name: hero
+    label: Hero area
+    type: object
+    fields:
+    - name: browser_title
+      type: string
+    - name: title
+      type: string
+    - name: philosophy
+      type: text
+    - name: invitation
+      type: text
+    - name: primary_button
+      type: string
+    - name: secondary_button
+      type: string
+  - name: road_intro
+    label: Conceptual framework heading
+    type: object
+    fields:
+    - name: title
+      type: string
+  - name: road_turns
+    label: Conceptual framework definitions (non-sequential)
+    type: object
+    list: true
+    fields:
+    - name: key
+      type: string
+    - name: title
+      type: string
+    - name: text
+      type: text
+    - name: href
+      type: string
+    - name: link_label
+      type: string
+    - name: source_label
+      type: string
+    - name: source_url
+      type: string
+  - name: framework_reference
+    type: object
+    fields:
+    - name: label
+      type: text
+    - name: url
+      type: string
+  - name: focus_intro
+    label: Foundations
+    type: object
+    fields:
+    - name: title
+      type: string
+    - name: text
+      type: text
+  - name: mechanisms_intro
+    label: Mechanisms introduction
+    type: object
+    fields:
+    - name: title
+      type: string
+    - name: text
+      type: text
+  - name: mechanism_cards
+    label: Mechanism cards
+    type: object
+    list: true
+    fields:
+    - name: href
+      type: string
+    - name: image
+      type: image
+      options:
+        media: images
+    - name: title
+      type: string
+    - name: summary
+      type: text
+    - name: link_label
+      type: string
+  - name: expert_invitation
+    label: Expert invitation
+    type: object
+    fields:
+    - name: title
+      type: string
+    - name: text
+      type: text
+    - name: steps
+      type: string
+      list: true
+    - name: button
+      type: string
+  - name: reference_directory
+    label: References and tools directory
+    type: object
+    fields:
+    - name: title
+      type: string
+    - name: items
+      type: object
+      list: true
+      fields:
+      - name: title
+        type: string
+      - name: href
+        type: string
+  - name: footer
+    type: object
+    fields:
+    - name: attribution
+      type: text
+    - name: repository_label
+      type: string
+    - name: repository_url
+      type: string
+- name: mechanisms_workspace
+  label: Mechanisms and all review pages
+  type: group
+  items:
+  - name: tariff_workspace
+    label: Network Tariffs
+    type: group
+    items:
+    - name: tariff_overview
+      label: 00 — Mechanism overview page
+      type: file
+      path: content/mechanisms/tariff.yml
+      format: yaml
+      fields: &id002
+      - name: editorial_status
+        component: editorial_status
       - name: hero
-        label: Hero area
         type: object
         fields:
-          - { name: browser_title, type: string }
-          - { name: title, type: string }
-          - { name: philosophy, type: text }
-          - { name: invitation, type: text }
-          - { name: primary_button, type: string }
-          - { name: secondary_button, type: string }
-      - name: road_intro
-        label: Conceptual framework heading
+        - name: eyebrow
+          type: string
+        - name: title
+          type: string
+        - name: philosophy
+          type: text
+        - name: lead
+          type: text
+        - name: primary_button
+          type: string
+        - name: secondary_button
+          type: string
+      - name: sections
         type: object
         fields:
-          - { name: title, type: string }
-      - name: road_turns
-        label: Conceptual framework definitions (non-sequential)
+        - name: overview
+          component: mechanism_context
+        - name: idea
+          component: mechanism_context
+        - name: why
+          component: mechanism_context
+        - name: who
+          type: object
+          fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: text
+            type: text
+          - name: references
+            component: context_references
+          - name: where_title
+            type: string
+          - name: where_text
+            type: text
+          - name: where_references
+            component: context_references
+        - name: mapping
+          component: mechanism_context
+        - name: framework
+          component: mechanism_context
+      - name: dimensions
         type: object
         list: true
         fields:
-          - { name: key, type: string }
-          - { name: title, type: string }
-          - { name: text, type: text }
-          - { name: href, type: string }
-          - { name: link_label, type: string }
-          - { name: source_label, type: string }
-          - { name: source_url, type: string }
-      - name: framework_reference
-        type: object
-        fields:
-          - { name: label, type: text }
-          - { name: url, type: string }
-      - name: focus_intro
-        label: Foundations
-        type: object
-        fields:
-          - { name: title, type: string }
-          - { name: text, type: text }
-      - name: mechanisms_intro
-        label: Mechanisms introduction
-        type: object
-        fields:
-          - { name: title, type: string }
-          - { name: text, type: text }
-      - name: mechanism_cards
-        label: Mechanism cards
+        - name: id
+          type: string
+          readonly: true
+        - name: href
+          type: string
+          readonly: true
+        - name: number
+          type: string
+        - name: title
+          type: string
+        - name: summary
+          type: text
+        - name: link_label
+          type: string
+      - name: visual_cards
+        label: Visual cards
         type: object
         list: true
         fields:
-          - { name: href, type: string }
-          - { name: image, type: image, options: { media: images } }
-          - { name: title, type: string }
-          - { name: summary, type: text }
-          - { name: link_label, type: string }
-      - name: expert_invitation
-        label: Expert invitation
+        - name: image
+          type: image
+          options:
+            media: images
+        - name: title
+          type: string
+        - name: text
+          type: text
+      - name: feedback
+        component: intro_section
+      - name: challenge_intro
+        component: intro_section
+      - name: challenges
+        type: object
+        list: true
+        fields:
+        - name: id
+          type: string
+          readonly: true
+        - name: title
+          type: string
+        - name: question
+          type: text
+        - name: prompts
+          type: string
+          list: true
+      - name: final_feedback
+        component: intro_section
+    - name: tariff_pillars
+      label: Four network tariff pillar pages
+      type: group
+      items:
+      - name: nt_pillar_1
+        label: 01 — Cost basis and charge structure
+        type: file
+        path: content/tariff_pillars/1-cost-basis.yml
+        format: yaml
+        fields: &id001
+        - name: num
+          type: string
+          readonly: true
+        - name: slug
+          type: string
+          readonly: true
+        - name: file
+          type: string
+          readonly: true
+        - name: anchor
+          type: string
+          readonly: true
+        - name: key
+          type: string
+          readonly: true
+        - name: title
+          type: string
+        - name: subtitle
+          type: text
+        - name: summary
+          type: text
+        - name: philosophy
+          type: text
+        - name: giscus
+          type: string
+        - name: download_file
+          type: string
+        - name: preview_image
+          type: string
+        - name: rows
+          type: object
+          list: true
+          fields:
+          - name: dim
+            type: string
+          - name: definition
+            type: text
+          - name: options
+            type: text
+          - name: read
+            type: text
+          - name: sources
+            type: object
+            list: true
+            fields:
+            - name: label
+              type: string
+            - name: open
+              type: string
+            - name: download
+              type: string
+            - name: external_pdf
+              type: boolean
+              required: false
+        - name: prompts
+          type: text
+          list: true
+      - name: nt_pillar_2
+        label: 02 — Granularity of the price signal
+        type: file
+        path: content/tariff_pillars/2-price-granularity.yml
+        format: yaml
+        fields: *id001
+      - name: nt_pillar_3
+        label: 03 — Price updating and metering
+        type: file
+        path: content/tariff_pillars/3-price-updating-metering.yml
+        format: yaml
+        fields: *id001
+      - name: nt_pillar_4
+        label: 04 — Customer treatment
+        type: file
+        path: content/tariff_pillars/4-customer-treatment.yml
+        format: yaml
+        fields: *id001
+  - name: connection_workspace
+    label: Flexible Connection Agreements
+    type: group
+    items:
+    - name: connection_overview
+      label: 00 — Mechanism overview page
+      type: file
+      path: content/mechanisms/connection.yml
+      format: yaml
+      fields: *id002
+    - name: connection_dimensions
+      label: Four FCA pillar pages
+      type: group
+      items:
+      - name: fca_pillar_rationale
+        label: 01 — Rationale and eligibility
+        type: file
+        path: content/connection_pillars/rationale-eligibility.yml
+        format: yaml
+        fields: &id003
+        - name: slug
+          type: string
+          readonly: true
+        - name: file
+          type: string
+          readonly: true
+        - name: anchor
+          type: string
+          readonly: true
+        - name: key
+          type: string
+          readonly: true
+        - name: num
+          type: string
+          readonly: true
+        - name: eyebrow
+          type: string
+        - name: title
+          type: string
+        - name: subtitle
+          type: text
+        - name: philosophy
+          type: text
+        - name: tutorial_intro
+          type: text
+        - name: tutorial_sections
+          type: object
+          list: true
+          fields:
+          - name: title
+            type: string
+          - name: text
+            type: text
+        - name: table_intro
+          type: text
+        - name: worksheet_title
+          type: string
+        - name: worksheet_text
+          type: text
+        - name: download_file
+          type: string
+        - name: preview_image
+          type: string
+        - name: preview_alt
+          type: string
+        - name: preview_caption
+          type: text
+        - name: key_terms
+          label: Key language
+          type: object
+          list: true
+          fields:
+          - name: term
+            type: string
+          - name: definition
+            type: text
+          - name: source_label
+            label: Source label
+            type: string
+            required: false
+          - name: source_url
+            label: Source link
+            type: string
+            required: false
+        - name: rows
+          label: Definition and data-entry rows
+          type: object
+          list: true
+          fields:
+          - name: dim
+            label: Feature
+            type: string
+          - name: dtype
+            label: Data type
+            type: string
+          - name: definition
+            type: text
+          - name: options
+            type: text
+          - name: read
+            label: How to read the choice
+            type: text
+          - name: sources
+            type: object
+            list: true
+            fields:
+            - name: label
+              type: string
+            - name: open
+              type: string
+            - name: download
+              type: string
+        - name: question
+          label: Main expert question
+          type: text
+        - name: prompts
+          label: Questionnaire prompts
+          type: text
+          list: true
+        - name: giscus
+          label: Exact GitHub Q&A title / Giscus term
+          type: string
+      - name: fca_pillar_contract
+        label: 02 — Contractual conditions
+        type: file
+        path: content/connection_pillars/contractual-conditions.yml
+        format: yaml
+        fields: *id003
+      - name: fca_pillar_operation
+        label: 03 — Activation and operation
+        type: file
+        path: content/connection_pillars/curtailment-operation.yml
+        format: yaml
+        fields: *id003
+      - name: fca_pillar_economics
+        label: 04 — Economic arrangements
+        type: file
+        path: content/connection_pillars/economic-arrangements.yml
+        format: yaml
+        fields: *id003
+  - name: tmf_workspace
+    label: Electricity System Services Market
+    type: group
+    items:
+    - name: tmf_overview
+      label: 00 — Framework overview page
+      type: file
+      path: content/mechanisms/tmf.yml
+      format: yaml
+      fields:
+      - name: editorial_status
+        component: editorial_status
+      - name: hero
         type: object
         fields:
-          - { name: title, type: string }
-          - { name: text, type: text }
-          - { name: steps, type: string, list: true }
-          - { name: button, type: string }
-      - name: reference_directory
-        label: References and tools directory
+        - name: title
+          type: string
+        - name: statement
+          type: text
+        - name: lead
+          type: text
+        - name: primary_button
+          type: string
+        - name: secondary_button
+          type: string
+      - name: sections
         type: object
         fields:
-          - { name: title, type: string }
+        - name: journey
+          component: intro_section
+        - name: idea
+          component: intro_section
+        - name: why
+          component: intro_section
+        - name: affected
+          component: intro_section
+        - name: where
+          component: intro_section
+        - name: case-example
+          component: intro_section
+        - name: framework-view
+          component: intro_section
+        - name: review
+          component: intro_section
+        - name: final-feedback
+          component: intro_section
+      - name: pillars
+        type: object
+        list: true
+        fields:
+        - name: id
+          type: string
+          readonly: true
+        - name: eyebrow
+          type: string
+        - name: title
+          type: string
+        - name: summary
+          type: text
+      - name: case_example
+        label: Illustrative case example
+        type: object
+        fields:
+        - name: image
+          type: image
+          options:
+            media: images
+        - name: image_alt
+          type: string
+        - name: image_caption
+          type: text
+        - name: explanation_title
+          type: string
+        - name: explanation_intro
+          type: text
+        - name: explanation_points
+          type: text
+          list: true
+        - name: mapping_title
+          type: string
+        - name: mapping_rows
+          type: object
+          list: true
+          fields:
+          - name: table_input
+            type: string
+          - name: determines
+            type: text
+          - name: figure_output
+            type: text
+        - name: source_note
+          type: text
+        - name: downloads_title
+          type: string
+        - name: downloads
+          type: object
+          list: true
+          fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: file
+            type: file
+            options:
+              media: documents
+          - name: label
+            type: string
+    - name: tmf_pillars
+      label: Pillar detail pages
+      type: group
+      items:
+      - name: pillar_architecture
+        label: 01 — Market architecture
+        type: file
+        path: content/pillars/market-architecture.yml
+        format: yaml
+        fields: &id004
+        - name: editorial_status
+          component: editorial_status
+        - name: slug
+          type: string
+          readonly: true
+        - name: file
+          type: string
+          readonly: true
+        - name: eyebrow
+          type: string
+        - name: title
+          type: string
+        - name: subtitle
+          type: text
+        - name: download_file
+          type: file
+          options:
+            media: documents
+        - name: download_label
+          type: string
+        - name: pdf_file
+          type: file
+          options:
+            media: documents
+        - name: pdf_label
+          type: string
+        - name: preview_image
+          type: image
+          options:
+            media: images
+        - name: preview_alt
+          type: string
+        - name: worksheet_title
+          type: string
+        - name: worksheet_text
+          type: text
+        - name: philosophy
+          label: Tutorial philosophy
+          type: text
+        - name: flowchart_caption
+          type: text
+        - name: tutorial_intro
+          type: text
+        - name: tutorial_sections
+          type: object
+          list: true
+          fields:
+          - name: title
+            type: string
+          - name: text
+            type: text
           - name: items
+            type: text
+            list: true
+        - name: feature_matrix_intro
+          type: text
+        - name: feature_matrix
+          label: Feature / definition / data-type table
+          type: object
+          list: true
+          fields:
+          - name: feature
+            type: string
+          - name: subfeature
+            type: string
+          - name: datatype
+            type: string
+          - name: definition
+            type: text
+          - name: meaning
+            type: text
+          - name: references
+            label: Definition references
             type: object
             list: true
             fields:
-              - { name: title, type: string }
-              - { name: href, type: string }
-      - name: footer
-        type: object
-        fields:
-          - { name: attribution, type: text }
-          - { name: repository_label, type: string }
-          - { name: repository_url, type: string }
-
-  - name: mechanisms_workspace
-    label: Mechanisms and all review pages
-    type: group
-    items:
-      - name: tariff_workspace
-        label: Network Tariffs
-        type: group
-        items:
-          - name: tariff_overview
-            label: 00 — Mechanism overview page
-            type: file
-            path: content/mechanisms/tariff.yml
-            format: yaml
-            fields: &mechanism_fields
-              - { name: editorial_status, component: editorial_status }
-              - name: hero
-                type: object
-                fields:
-                  - { name: eyebrow, type: string }
-                  - { name: title, type: string }
-                  - { name: philosophy, type: text }
-                  - { name: lead, type: text }
-                  - { name: primary_button, type: string }
-                  - { name: secondary_button, type: string }
-              - name: sections
-                type: object
-                fields:
-                  - { name: overview, component: intro_section }
-                  - { name: idea, component: intro_section }
-                  - { name: why, component: intro_section }
-                  - name: who
-                    type: object
-                    fields:
-                      - { name: eyebrow, type: string }
-                      - { name: title, type: string }
-                      - { name: text, type: text }
-                      - { name: where_title, type: string }
-                      - { name: where_text, type: text }
-                  - { name: framework, component: intro_section }
-              - name: dimensions
-                type: object
-                list: true
-                fields:
-                  - { name: id, type: string, readonly: true }
-                  - { name: href, type: string, readonly: true }
-                  - { name: number, type: string }
-                  - { name: title, type: string }
-                  - { name: summary, type: text }
-                  - { name: link_label, type: string }
-              - name: visual_cards
-                label: Visual cards
-                type: object
-                list: true
-                fields:
-                  - { name: image, type: image, options: { media: images } }
-                  - { name: title, type: string }
-                  - { name: text, type: text }
-              - { name: feedback, component: intro_section }
-              - { name: challenge_intro, component: intro_section }
-              - name: challenges
-                type: object
-                list: true
-                fields:
-                  - { name: id, type: string, readonly: true }
-                  - { name: title, type: string }
-                  - { name: question, type: text }
-                  - { name: prompts, type: string, list: true }
-              - { name: final_feedback, component: intro_section }
-          - name: tariff_dimensions
-            label: Review-dimension pages
-            type: group
-            items:
-              - name: tariff_cost_driver
-                label: 01 — Network cost driver
-                type: file
-                path: content/dimensions/tariff-network-cost-driver.yml
-                format: yaml
-                fields: &dimension_fields
-                  - { name: editorial_status, component: editorial_status }
-                  - { name: slug, type: string, readonly: true }
-                  - { name: file, type: string, readonly: true }
-                  - { name: mechanism, type: string, readonly: true }
-                  - { name: feedback_key, type: string, readonly: true }
-                  - { name: hero_image, type: image, options: { media: images } }
-                  - { name: eyebrow, type: string }
-                  - { name: title, type: string }
-                  - { name: subtitle, type: text }
-                  - { name: definition_title, type: string }
-                  - { name: definition_paragraphs, type: text, list: true }
-                  - name: choices
-                    type: object
-                    list: true
-                    fields:
-                      - { name: title, type: string }
-                      - { name: text, type: text }
-                  - { name: example_title, type: string }
-                  - { name: example_text, type: text }
-                  - { name: review_principle, type: text }
-                  - name: stakeholders
-                    type: object
-                    list: true
-                    fields:
-                      - { name: name, type: string }
-                      - { name: text, type: text }
-                  - { name: questions, type: text, list: true }
-                  - { name: evidence, type: text, list: true }
-                  - { name: feedback_eyebrow, type: string }
-                  - { name: feedback_title, type: string }
-                  - { name: feedback_text, type: text }
-              - { name: tariff_resolution, label: "02 — Temporal and locational resolution", type: file, path: content/dimensions/tariff-temporal-locational-resolution.yml, format: yaml, fields: *dimension_fields }
-              - { name: tariff_response, label: "03 — Response capability", type: file, path: content/dimensions/tariff-response-capability.yml, format: yaml, fields: *dimension_fields }
-              - { name: tariff_fairness, label: "04 — Fairness and protection", type: file, path: content/dimensions/tariff-fairness-protection.yml, format: yaml, fields: *dimension_fields }
-              - { name: tariff_coordination, label: "05 — Coordination with other signals", type: file, path: content/dimensions/tariff-coordination-signals.yml, format: yaml, fields: *dimension_fields }
-              - { name: tariff_evidence, label: "06 — Evidence and performance", type: file, path: content/dimensions/tariff-evidence-performance.yml, format: yaml, fields: *dimension_fields }
-
-      - name: connection_workspace
-        label: Flexible Connection Agreements
-        type: group
-        items:
-          - name: connection_overview
-            label: 00 — Mechanism overview page
-            type: file
-            path: content/mechanisms/connection.yml
-            format: yaml
-            fields: *mechanism_fields
-          - name: connection_dimensions
-            label: Four FCA pillar pages
-            type: group
-            items:
-              - name: fca_pillar_rationale
-                label: "01 — Rationale and eligibility"
-                type: file
-                path: content/connection_pillars/rationale-eligibility.yml
-                format: yaml
-                fields: &fca_pillar_fields
-                  - { name: slug, type: string, readonly: true }
-                  - { name: file, type: string, readonly: true }
-                  - { name: anchor, type: string, readonly: true }
-                  - { name: key, type: string, readonly: true }
-                  - { name: num, type: string, readonly: true }
-                  - { name: eyebrow, type: string }
-                  - { name: title, type: string }
-                  - { name: subtitle, type: text }
-                  - { name: philosophy, type: text }
-                  - { name: tutorial_intro, type: text }
-                  - name: tutorial_sections
-                    type: object
-                    list: true
-                    fields:
-                      - { name: title, type: string }
-                      - { name: text, type: text }
-                  - { name: table_intro, type: text }
-                  - { name: worksheet_title, type: string }
-                  - { name: worksheet_text, type: text }
-                  - { name: download_file, type: string }
-                  - { name: preview_image, type: string }
-                  - { name: preview_alt, type: string }
-                  - { name: preview_caption, type: text }
-                  - name: key_terms
-                    label: Key language
-                    type: object
-                    list: true
-                    fields:
-                      - { name: term, type: string }
-                      - { name: definition, type: text }
-                      - { name: source_label, label: Source label, type: string, required: false }
-                      - { name: source_url, label: Source link, type: string, required: false }
-                  - name: rows
-                    label: Definition and data-entry rows
-                    type: object
-                    list: true
-                    fields:
-                      - { name: dim, label: Feature, type: string }
-                      - { name: dtype, label: Data type, type: string }
-                      - { name: definition, type: text }
-                      - { name: options, type: text }
-                      - { name: read, label: How to read the choice, type: text }
-                      - name: sources
-                        type: object
-                        list: true
-                        fields:
-                          - { name: label, type: string }
-                          - { name: open, type: string }
-                          - { name: download, type: string }
-                  - { name: question, label: Main expert question, type: text }
-                  - { name: prompts, label: Questionnaire prompts, type: text, list: true }
-                  - { name: giscus, label: Exact GitHub Q&A title / Giscus term, type: string }
-              - { name: fca_pillar_contract, label: "02 — Contractual conditions", type: file, path: content/connection_pillars/contractual-conditions.yml, format: yaml, fields: *fca_pillar_fields }
-              - { name: fca_pillar_operation, label: "03 — Activation and operation", type: file, path: content/connection_pillars/curtailment-operation.yml, format: yaml, fields: *fca_pillar_fields }
-              - { name: fca_pillar_economics, label: "04 — Economic arrangements", type: file, path: content/connection_pillars/economic-arrangements.yml, format: yaml, fields: *fca_pillar_fields }
-
-      - name: tmf_workspace
-        label: Electricity System Services Market
-        type: group
-        items:
-          - name: tmf_overview
-            label: 00 — Framework overview page
-            type: file
-            path: content/mechanisms/tmf.yml
-            format: yaml
-            fields:
-              - { name: editorial_status, component: editorial_status }
-              - name: hero
-                type: object
-                fields:
-                  - { name: title, type: string }
-                  - { name: statement, type: text }
-                  - { name: lead, type: text }
-                  - { name: primary_button, type: string }
-                  - { name: secondary_button, type: string }
-              - name: sections
-                type: object
-                fields:
-                  - { name: journey, component: intro_section }
-                  - { name: idea, component: intro_section }
-                  - { name: why, component: intro_section }
-                  - { name: affected, component: intro_section }
-                  - { name: where, component: intro_section }
-                  - { name: case-example, component: intro_section }
-                  - { name: framework-view, component: intro_section }
-                  - { name: review, component: intro_section }
-                  - { name: final-feedback, component: intro_section }
-              - name: pillars
-                type: object
-                list: true
-                fields:
-                  - { name: id, type: string, readonly: true }
-                  - { name: eyebrow, type: string }
-                  - { name: title, type: string }
-                  - { name: summary, type: text }
-              - name: case_example
-                label: Illustrative case example
-                type: object
-                fields:
-                  - { name: image, type: image, options: { media: images } }
-                  - { name: image_alt, type: string }
-                  - { name: image_caption, type: text }
-                  - { name: explanation_title, type: string }
-                  - { name: explanation_intro, type: text }
-                  - { name: explanation_points, type: text, list: true }
-                  - { name: mapping_title, type: string }
-                  - name: mapping_rows
-                    type: object
-                    list: true
-                    fields:
-                      - { name: table_input, type: string }
-                      - { name: determines, type: text }
-                      - { name: figure_output, type: text }
-                  - { name: source_note, type: text }
-                  - { name: downloads_title, type: string }
-                  - name: downloads
-                    type: object
-                    list: true
-                    fields:
-                      - { name: title, type: string }
-                      - { name: description, type: text }
-                      - { name: file, type: file, options: { media: documents } }
-                      - { name: label, type: string }
-          - name: tmf_pillars
-            label: Pillar detail pages
-            type: group
-            items:
-              - name: pillar_architecture
-                label: 01 — Market architecture
-                type: file
-                path: content/pillars/market-architecture.yml
-                format: yaml
-                fields: &pillar_fields
-                  - { name: editorial_status, component: editorial_status }
-                  - { name: slug, type: string, readonly: true }
-                  - { name: file, type: string, readonly: true }
-                  - { name: eyebrow, type: string }
-                  - { name: title, type: string }
-                  - { name: subtitle, type: text }
-                  - { name: download_file, type: file, options: { media: documents } }
-                  - { name: download_label, type: string }
-                  - { name: pdf_file, type: file, options: { media: documents } }
-                  - { name: pdf_label, type: string }
-                  - { name: preview_image, type: image, options: { media: images } }
-                  - { name: preview_alt, type: string }
-                  - { name: worksheet_title, type: string }
-                  - { name: worksheet_text, type: text }
-                  - { name: philosophy, label: "Tutorial philosophy", type: text }
-                  - { name: flowchart_caption, type: text }
-                  - { name: tutorial_intro, type: text }
-                  - name: tutorial_sections
-                    type: object
-                    list: true
-                    fields:
-                      - { name: title, type: string }
-                      - { name: text, type: text }
-                      - { name: items, type: text, list: true }
-                  - { name: feature_matrix_intro, type: text }
-                  - name: feature_matrix
-                    label: Feature / definition / data-type table
-                    type: object
-                    list: true
-                    fields:
-                      - { name: feature, type: string }
-                      - { name: subfeature, type: string }
-                      - { name: datatype, type: string }
-                      - { name: definition, type: text }
-                      - { name: meaning, type: text }
-                      - name: references
-                        label: Definition references
-                        type: object
-                        list: true
-                        fields:
-                          - { name: label, type: string }
-                          - { name: file, type: string }
-                          - { name: page, type: number }
-              - { name: pillar_coordination, label: "02 — Sub-market coordination", type: file, path: content/pillars/sub-market-coordination.yml, format: yaml, fields: *pillar_fields }
-              - { name: pillar_optimization, label: "03 — Market optimization", type: file, path: content/pillars/market-optimization.yml, format: yaml, fields: *pillar_fields }
-              - { name: pillar_operation, label: "04 — Market operation", type: file, path: content/pillars/market-operation.yml, format: yaml, fields: *pillar_fields }
-              - { name: pillar_network, label: "05 — Network representation", type: file, path: content/pillars/network-representation.yml, format: yaml, fields: *pillar_fields }
-
-  - name: supporting_pages
-    label: Supporting pages
-    type: group
-    items:
-      - name: team
-        label: Research team
+            - name: label
+              type: string
+            - name: file
+              type: string
+            - name: page
+              type: number
+      - name: pillar_coordination
+        label: 02 — Sub-market coordination
         type: file
-        path: content/team.yml
+        path: content/pillars/sub-market-coordination.yml
         format: yaml
-        fields:
-          - { name: editorial_status, component: editorial_status }
-          - { name: eyebrow, type: string }
-          - { name: title, type: string }
-          - { name: intro, type: text }
-          - { name: team_image, type: image, options: { media: images } }
-          - name: members
-            type: object
-            list: true
-            fields:
-              - { name: initials, type: string }
-              - { name: name, type: string }
-              - { name: role, type: string }
-              - { name: program, type: string }
-              - { name: bio, type: text }
-              - { name: email, type: string }
-              - { name: profile_url, type: string }
-              - { name: photo_url, type: string, label: IIT profile photo URL }
-      - name: work
-        label: Research and projects
+        fields: *id004
+      - name: pillar_optimization
+        label: 03 — Market optimization
         type: file
-        path: content/work.yml
+        path: content/pillars/market-optimization.yml
         format: yaml
-        fields:
-          - { name: editorial_status, component: editorial_status }
-          - { name: eyebrow, type: string }
-          - { name: title, type: string }
-          - { name: intro, type: text }
-          - name: projects
-            type: object
-            list: true
-            fields:
-              - { name: acronym, type: string }
-              - { name: title, type: string }
-              - { name: programme, type: string }
-              - { name: grant, type: string }
-              - { name: period, type: string }
-              - { name: people, type: string }
-              - { name: relevance, type: text }
-              - { name: url, type: string }
-
-  - name: feedback
-    label: Forms and giscus settings
+        fields: *id004
+      - name: pillar_operation
+        label: 04 — Market operation
+        type: file
+        path: content/pillars/market-operation.yml
+        format: yaml
+        fields: *id004
+      - name: pillar_network
+        label: 05 — Network representation
+        type: file
+        path: content/pillars/network-representation.yml
+        format: yaml
+        fields: *id004
+- name: supporting_pages
+  label: Supporting pages
+  type: group
+  items:
+  - name: team
+    label: Research team
     type: file
-    path: content/feedback.yml
+    path: content/team.yml
     format: yaml
     fields:
-      - name: general
-        type: object
-        fields:
-          - { name: github_hub_url, type: string }
-          - { name: poll_url, type: string }
-          - { name: upload_url, type: string }
-          - { name: general_feedback_url, type: string }
-          - { name: general_giscus_term, type: string }
-      - name: giscus
-        type: object
-        fields:
-          - { name: enabled, type: boolean }
-          - { name: repo, type: string }
-          - { name: repo_id, type: string }
-          - { name: category, type: string }
-          - { name: category_id, type: string }
-          - { name: mapping, type: string }
-          - { name: strict, type: string }
-          - { name: reactions_enabled, type: string }
-          - { name: emit_metadata, type: string }
-          - { name: input_position, type: string }
-          - { name: loading, type: string }
-          - { name: theme, type: string }
-          - { name: lang, type: string }
-      - name: mechanisms
-        type: object
-        list: true
-        fields: &feedback_fields
-          - { name: key, type: string, readonly: true }
-          - { name: label, type: string }
-          - { name: form_url, type: string }
-          - { name: giscus_term, type: string }
-          - { name: giscus_category, type: string }
-          - { name: giscus_category_id, type: string }
-      - name: tmf_sections
-        label: Theoretical Market Framework pillar Poll + Q&A channels
-        type: object
-        list: true
-        fields:
-          - { name: key, type: string, readonly: true }
-          - { name: label, type: string }
-          - { name: poll_title, type: string }
-          - { name: poll_url, type: string }
-          - { name: qna_title, type: string }
-          - { name: qna_term, type: string }
-          - { name: qna_prompt, type: text }
-          - name: qna_prompts
-            type: string
-            list: true
-          - { name: giscus_term, type: string }
-      - name: dimension_pages
-        type: object
-        list: true
-        fields: *feedback_fields
+    - name: editorial_status
+      component: editorial_status
+    - name: eyebrow
+      type: string
+    - name: title
+      type: string
+    - name: intro
+      type: text
+    - name: team_image
+      type: image
+      options:
+        media: images
+    - name: members
+      type: object
+      list: true
+      fields:
+      - name: initials
+        type: string
+      - name: name
+        type: string
+      - name: role
+        type: string
+      - name: program
+        type: string
+      - name: bio
+        type: text
+      - name: email
+        type: string
+      - name: profile_url
+        type: string
+      - name: photo_url
+        type: string
+        label: IIT profile photo URL
+  - name: work
+    label: Research and projects
+    type: file
+    path: content/work.yml
+    format: yaml
+    fields:
+    - name: editorial_status
+      component: editorial_status
+    - name: eyebrow
+      type: string
+    - name: title
+      type: string
+    - name: intro
+      type: text
+    - name: projects
+      type: object
+      list: true
+      fields:
+      - name: acronym
+        type: string
+      - name: title
+        type: string
+      - name: programme
+        type: string
+      - name: grant
+        type: string
+      - name: period
+        type: string
+      - name: people
+        type: string
+      - name: relevance
+        type: text
+      - name: url
+        type: string
+- name: feedback
+  label: Forms and giscus settings
+  type: file
+  path: content/feedback.yml
+  format: yaml
+  fields:
+  - name: general
+    type: object
+    fields:
+    - name: github_hub_url
+      type: string
+    - name: poll_url
+      type: string
+    - name: upload_url
+      type: string
+    - name: general_feedback_url
+      type: string
+    - name: general_giscus_term
+      type: string
+  - name: giscus
+    type: object
+    fields:
+    - name: enabled
+      type: boolean
+    - name: repo
+      type: string
+    - name: repo_id
+      type: string
+    - name: category
+      type: string
+    - name: category_id
+      type: string
+    - name: mapping
+      type: string
+    - name: strict
+      type: string
+    - name: reactions_enabled
+      type: string
+    - name: emit_metadata
+      type: string
+    - name: input_position
+      type: string
+    - name: loading
+      type: string
+    - name: theme
+      type: string
+    - name: lang
+      type: string
+  - name: mechanisms
+    type: object
+    list: true
+    fields: &id005
+    - name: key
+      type: string
+      readonly: true
+    - name: label
+      type: string
+    - name: form_url
+      type: string
+    - name: giscus_term
+      type: string
+    - name: giscus_category
+      type: string
+    - name: giscus_category_id
+      type: string
+    - name: giscus_number
+      label: Existing GitHub discussion number (optional)
+      type: number
+      required: false
+  - name: tmf_sections
+    label: Theoretical Market Framework pillar Poll + Q&A channels
+    type: object
+    list: true
+    fields:
+    - name: key
+      type: string
+      readonly: true
+    - name: label
+      type: string
+    - name: poll_title
+      type: string
+    - name: poll_url
+      type: string
+    - name: qna_title
+      type: string
+    - name: qna_term
+      type: string
+    - name: qna_prompt
+      type: text
+    - name: qna_prompts
+      type: string
+      list: true
+    - name: giscus_term
+      type: string
+  - name: dimension_pages
+    type: object
+    list: true
+    fields: *id005

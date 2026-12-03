@@ -2,88 +2,162 @@ editorial_status: approved
 key: connection
 file: flexibility-connection-agreement.html
 hero:
-  eyebrow: Flexible access under constrained network capacity
-  title: Flexible connection agreements design
-  philosophy: A flexible connection turns scarce network capacity into explicit, reviewable conditions for access, curtailment
-    and responsibility.
-  lead: Define firm and non-firm capacity, eligibility, curtailment conditions, network charges, compensation and transition
-    to firm access where applicable.
-  primary_button: Explore the four pillars
-  secondary_button: How to review
+  eyebrow: Explicit mechanism
+  title: Flexible Connection Agreements
+  philosophy: Connection conditions for flexible injection and withdrawal
+  lead: A proposed taxonomy for describing and comparing flexible connection agreements.
+  primary_button: View the four pillars
+  secondary_button: Expert review
 sections:
   overview:
-    eyebrow: Overview and orientation
-    title: Flexible access is a connection right with conditions
-    text: A flexible connection gives a user grid access under agreed limits on injection or withdrawal. The agreement
-      can distinguish firm capacity from additional flexible capacity, specify when restrictions apply, and make the
-      conditions for access explicit. It is a contractual mechanism, not a market procurement product.
+    eyebrow: Scope
+    title: Flexible connection agreements
+    text: Article 2(24c) of Directive (EU) 2019/944 defines a flexible connection agreement through agreed conditions
+      for connecting electrical capacity, including conditions that limit and control injection and withdrawal at
+      the transmission or distribution network. The defining element is therefore the contractual arrangement governing
+      network access, not simply the presence of a flexible resource. An agreement may specify a firm capacity and
+      additional flexible capacity, subject to the applicable framework. Restrictions on network access should be
+      distinguished from a separately procured flexibility service or a response to network tariffs. The proposed
+      taxonomy describes the terms of such arrangements, including their activation and economic treatment, without
+      prescribing a contract model.
+    references:
+    - label: Directive (EU) 2019/944 · Articles 2(24c) and 6a
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: CEER · Alternative Connection Agreements (2023)
+      url: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf
   idea:
-    eyebrow: What is the proposal?
-    title: Describe every flexible connection through the same four design pillars
-    text: 'Describe each arrangement using four linked layers: eligibility, contract, operation and economics. This common
-      language allows regulators and system operators to compare existing schemes, identify missing design choices and
-      specify new agreements without assuming a single national model.'
+    eyebrow: Purpose
+    title: Common description of connection arrangements
+    text: Flexible connection arrangements may be described using different names in national rules and connection
+      documents. The CEER paper on alternative connection agreements examines contractual approaches to managing
+      local network limitations, including arrangements used before or instead of reinforcement. This taxonomy uses
+      four pillars to record the network connection criteria and eligibility, contractual conditions, activation
+      and operation, and economic arrangements. It distinguishes contracted capacity firmness from the rules that
+      govern curtailment and from the treatment of curtailed energy. Recording these features separately helps compare
+      arrangements without treating different national labels as proof of different mechanisms. The applicable national
+      definition and contractual terms should be retained alongside the common terminology.
+    references:
+    - label: CEER · Alternative Connection Agreements (2023)
+      url: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf
+    - label: ISGAN WG9 / BRIDGE · Flexible connection arrangements
+      url: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
   why:
-    eyebrow: Why does it matter?
-    title: Faster connection is valuable only when the conditions are transparent and workable
-    text: Flexible access can connect users sooner and use existing capacity more effectively. Reinforcement remains
-      the general route to firm access; permanent flexible access is relevant where the competent authority considers
-      network development inefficient. Transparent curtailment and coordination with tariffs and markets help manage
-      costs, risks and overlapping incentives.
+    eyebrow: Regulatory context
+    title: Conditions for flexible connections
+    text: Article 6a(1) of Directive (EU) 2019/944 requires a framework for offering flexible connections in areas
+      where capacity for new connections is limited or unavailable. In general, flexible connections must not delay
+      reinforcement, and conversion to firm access after network development must follow established criteria. Permanent
+      arrangements may be enabled where the competent authority considers network development not to be the most
+      efficient solution. Under Article 6a(2), the framework may specify firm and additional flexible capacity,
+      applicable network charges, agreement duration and the expected date of full firm connection. The provision
+      also requires a certified power control system for the system user connecting through a flexible grid connection.
+      The taxonomy distinguishes these legal provisions from nationally specified design options.
+    references:
+    - label: Directive (EU) 2019/944 · Article 6a(1)–(2)
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
   who:
-    eyebrow: Who is affected?
-    title: The agreement links system operation, regulation and the connected user
-    text: System operators assess network limits and define enforceable access conditions. Connected users assess the
-      value of earlier access against curtailment risk. Regulators or competent authorities establish the framework and
-      oversee fairness. Aggregators, suppliers and balance-responsible parties may need to coordinate schedules, market
-      commitments and imbalance settlement.
-    where_title: Areas with limited or unavailable network capacity
-    where_text: Applicable in areas with limited or unavailable network capacity for new connections, and potentially
-      for capacity increases under the applicable framework. Temporary arrangements can bridge the period before reinforcement;
-      permanent arrangements may be appropriate where development is not the most efficient solution. Generation, demand
-      and storage are relevant asset categories.
+    eyebrow: Actors
+    title: Roles and responsibilities
+    text: Under Article 6a, the regulatory authority or another designated competent authority develops the framework
+      under which transmission and distribution system operators can offer flexible connection agreements. The operator
+      and system user establish the applicable connection conditions, including capacity and operating restrictions.
+      Article 31(3) addresses the DSO’s publication of connection capacity information and the possibility of flexible
+      connections in congested areas, subject to the Directive’s applicable exceptions. The Harmonised Electricity
+      Market Role Model supplies a common vocabulary for logical roles, such as Grid Access Provider and Balance
+      Responsible Party. When mapping an arrangement, record who sets the limits, sends instructions, controls the
+      connection and bears imbalance responsibility, where applicable, without assuming these functions are always
+      allocated identically.
+    references:
+    - label: Directive (EU) 2019/944 · Articles 6a and 31
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: Harmonised Electricity Market Role Model (2022)
+      url: ../docs/materials/fca/harmonised-electricity-market-role-model-2022-01.pdf
+    where_title: Application to existing connection arrangements
+    where_text: Article 6a focuses on areas with limited or no capacity for new connections and covers both transmission
+      and distribution networks. A description should identify the network level, location, connection criteria
+      and eligible types of system user, including demand, generation or storage where relevant. It should distinguish
+      an application for new capacity from an increase at an existing connection, where the applicable national
+      arrangement covers both. Temporary arrangements pending reinforcement and permanent arrangements under the
+      conditions of Article 6a(1)(c) should be recorded separately. The taxonomy also captures whether network restrictions
+      concern injection, withdrawal or both. These distinctions describe the scope of the actual agreement; they
+      do not establish an entitlement to every listed option.
+    where_references:
+    - label: Directive (EU) 2019/944 · Articles 2(24c), 6a and 31(3)
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: CEER · Alternative Connection Agreements (2023)
+      url: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf
   framework:
-    eyebrow: Shared review structure
-    title: Four pillars for describing flexible connection agreements
-    text: Each pillar captures a different design layer. Review the definitions first, then answer the pillar questionnaire
-      and open the GitHub discussion.
+    eyebrow: Taxonomy
+    title: Four pillars of Flexible Connection Agreements
+    text: Rationale and eligibility describes the network connection criteria, eligible customers and reasons for
+      offering flexible access. Contractual conditions records the duration, contracted capacity firmness, allocation
+      and limits of curtailment, and applicable charges. Activation and operation identifies the triggering events,
+      notification and activation mode. Economic arrangements describes compensation, non-compliance penalties,
+      imbalance responsibility and value stacking where these are present. The pillars distinguish the conditions
+      of network access from the operational and economic arrangements that implement them. They draw on existing
+      European regulatory and technical terminology, but their organisation is a proposal for expert review. Select
+      a pillar to examine the feature definitions, document an agreement using the worksheet and comment on the
+      taxonomy.
+    references:
+    - label: Directive (EU) 2019/944 · Article 6a
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: CEER · Alternative Connection Agreements (2023)
+      url: ../docs/materials/fca/ceer-alternative-connection-agreements-2023.pdf
+    - label: ISGAN WG9 / BRIDGE · Flexibility acquisition mechanism designs
+      url: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
+  mapping:
+    eyebrow: Mapping guidance
+    title: Mapping existing connection arrangements
+    text: Use the relevant national framework, published connection offer or anonymised agreement as the evidence
+      for the four mapping worksheets. Assign the same identifier to each agreement across the pillars. For example,
+      if an agreement specifies firm injection capacity and additional capacity subject to agreed limits until reinforcement,
+      record the connection criteria and access regime under Pillar 1, and the capacity firmness and duration under
+      Pillar 2. Record the activation event, notification and activation mode under Pillar 3. Record the applicable
+      compensation, imbalance responsibility and other economic conditions under Pillar 4; do not infer compensation
+      from the existence of curtailment. This illustrates how to classify documented terms, not an actual country
+      arrangement or a preferred contract.
+    references:
+    - label: Directive (EU) 2019/944 · Article 6a(2)
+      url: https://eur-lex.europa.eu/eli/dir/2019/944/2025-10-12/eng
+    - label: ISGAN WG9 / BRIDGE · Flexible connection arrangements
+      url: ../docs/materials/fca/isgan-flexibility-acquisition-mechanism-designs.pdf
 dimensions:
 - id: fca-rationale-eligibility
   href: connection-access-right-design.html
   number: '01'
   title: Rationale and eligibility
   summary: Why is a flexible connection granted, and to whom?
-  link_label: Open pillar tutorial →
+  link_label: Open pillar →
 - id: fca-contractual-conditions
   href: connection-contract-evolution.html
   number: '02'
   title: Contractual conditions
   summary: For how long, and at what cost, does the customer connect?
-  link_label: Open pillar tutorial →
+  link_label: Open pillar →
 - id: fca-curtailment-operation
   href: connection-operational-interface.html
   number: '03'
   title: Activation and operation
   summary: When and how is curtailment triggered?
-  link_label: Open pillar tutorial →
+  link_label: Open pillar →
 - id: fca-economic-arrangements
   href: connection-curtailment-compensation.html
   number: '04'
   title: Economic arrangements
   summary: What is compensated, at what price, and who bears the risk?
-  link_label: Open pillar tutorial →
+  link_label: Open pillar →
 visual_cards: []
 feedback:
-  eyebrow: Expert review
-  title: Review the four pillars after reading their definitions
-  text: ''
+  eyebrow: Review procedure
+  title: Expert review
+  text: Review the four pillars against documented connection arrangements. Comment on definitions, options and
+    missing features.
 challenge_intro:
   eyebrow: Cross-pillar review
   title: Check whether the framework is complete and usable
   text: ''
 challenges: []
 final_feedback:
-  eyebrow: General comments
-  title: Comment on the framework as a whole
-  text: Use the general discussion for cross-pillar observations, missing features, implementation concerns and interactions
-    with other mechanisms.
+  eyebrow: Cross-pillar review
+  title: General comments
+  text: Comment on features or terminology that affect more than one pillar.

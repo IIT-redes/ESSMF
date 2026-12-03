@@ -7,18 +7,17 @@ pdf_file: docs/materials/tmf_blank_02_sub_market_coordination.pdf
 preview_image: assets/tmf_blank_02_sub_market_coordination_preview.png
 preview_alt: Blank ready-to-fill Sub-market coordination Theoretical Market Framework table
 pdf_label: Open / download blank PDF
-worksheet_title: Ready-to-fill Theoretical Market Framework mapping table
-worksheet_text: Keep the Market 1–4 labels from Pillar 1 and record the coordination rule for each relevant interaction.
-eyebrow: The logic of interaction
+worksheet_title: Mapping worksheet
+worksheet_text: Record the corresponding features for each sub-market using the same market identifiers across the five pillars.
+eyebrow: Electricity System Services Market · Pillar 2
 title: Sub-market coordination
 subtitle: Defines how interacting sub-markets share flexibility and coordinate decisions.
-philosophy: Describes how markets compete for or share the same flexibility resources, including priority, access,
-  commitment, forwarding, and timing.
-flowchart_caption: 'Theoretical Market Framework taxonomy for coordination: allocation of flexibility and timing
-  of coordination.'
-tutorial_intro: Use the same Market 1–4 labels and describe only the interactions that actually apply.
+philosophy: Describes how markets compete for or share the same flexibility resources, including priority, access, commitment,
+  forwarding, and timing.
+flowchart_caption: 'Theoretical Market Framework taxonomy for coordination: allocation of flexibility and timing of coordination.'
+tutorial_intro: Use the same sub-market identifiers when recording applicable features and options.
 tutorial_sections:
-- title: 1. Set access order
+- title: 1. Record access order
   text: Record whether the TSO or DSO has priority, exclusivity, or neither.
   items:
   - Use the rule that applies to the interacting markets.

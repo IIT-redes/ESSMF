@@ -137,6 +137,5 @@ download_file: docs/materials/fca/fca-pillar-1-mapping-table.docx
 preview_image: assets/fca-pillar-1-mapping-preview.png
 preview_alt: First-page preview of Pillar 1 mapping table
 preview_caption: First-page preview of the original worksheet. Download the editable Word file for the complete table.
-worksheet_title: Ready-to-fill flexible connection agreement mapping table
-worksheet_text: Use Agreement 1–4 consistently across the four pillar worksheets. Record the applicable options and relevant
-  details for each agreement. The original editable Word table is provided unchanged.
+worksheet_title: Mapping worksheet
+worksheet_text: Record the options for each agreement using consistent agreement identifiers across the four pillars.

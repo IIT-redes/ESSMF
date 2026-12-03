@@ -7,18 +7,17 @@ pdf_file: docs/materials/tmf_blank_03_market_optimisation.pdf
 preview_image: assets/tmf_blank_03_market_optimisation_preview.png
 preview_alt: Blank ready-to-fill Market optimisation Theoretical Market Framework table
 pdf_label: Open / download blank PDF
-worksheet_title: Ready-to-fill Theoretical Market Framework mapping table
-worksheet_text: For each market, record the optimisation method, clearing relationship, and objective.
-eyebrow: The clearing intelligence
-title: Market optimization
+worksheet_title: Mapping worksheet
+worksheet_text: Record the corresponding features for each sub-market using the same market identifiers across the five pillars.
+eyebrow: Electricity System Services Market · Pillar 3
+title: Market optimisation
 subtitle: Defines how related sub-markets are organised, solved and optimised.
-philosophy: Describes where optimisation responsibility sits, how related clearings are linked, and what objective
-  selects the outcome.
-flowchart_caption: 'Theoretical Market Framework taxonomy for optimisation: methodology, clearing relationship and
-  objective.'
-tutorial_intro: Record the clearing logic for each market and its relationship with the others.
+philosophy: Describes where optimisation responsibility sits, how related clearings are linked, and what objective selects
+  the outcome.
+flowchart_caption: 'Theoretical Market Framework taxonomy for optimisation: methodology, clearing relationship and objective.'
+tutorial_intro: Use the same sub-market identifiers when recording applicable features and options.
 tutorial_sections:
-- title: 1. Choose the optimisation methodology
+- title: 1. Record the optimisation methodology
   text: State optimisation is centralised, decentralised or distributed.
   items:
   - This describes where optimisation responsibility sits.

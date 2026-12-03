@@ -255,8 +255,11 @@
   }
 
   function setupGiscus() {
-    const discussionSearchUrl = term =>
-      `https://github.com/${encodeURIComponent((cfg.giscus || {}).repo || "IIT-redes/ESSMF")}/discussions?discussions_q=${encodeURIComponent(term)}`;
+    const discussionUrl = (term, number) => {
+      const repo = ((cfg.giscus || {}).repo || "IIT-redes/ESSMF").split('/').map(encodeURIComponent).join('/');
+      const base = `https://github.com/${repo}/discussions`;
+      return number ? `${base}/${number}` : `${base}?discussions_q=${encodeURIComponent(term)}`;
+    };
 
     const resetExistingGiscus = currentHost => {
       document.querySelectorAll(".comments-box").forEach(box => {
@@ -276,6 +279,8 @@
       button.addEventListener("click", () => {
         const global = cfg.giscus || {};
         const settings = giscusSettingsFor(button);
+        const candidate = Number(cfg.discussionNumbers?.[settings.term]);
+        const discussionNumber = Number.isSafeInteger(candidate) && candidate > 0 ? candidate : null;
         const host = button.closest("section")?.querySelector(".comments-box") ||
                      document.querySelector(`[data-comments-for="${button.dataset.mechanism}"]`);
         if (!host) return;
@@ -306,9 +311,10 @@
         script.dataset.repoId = global.repoId;
         script.dataset.category = settings.category;
         script.dataset.categoryId = settings.categoryId;
-        script.dataset.mapping = global.mapping || "specific";
-        script.dataset.term = settings.term;
-        script.dataset.strict = String(global.strict ?? "0");
+        // Number mapping targets an existing discussion, regardless of title or SHA-1 marker.
+        script.dataset.mapping = discussionNumber ? "number" : (global.mapping || "specific");
+        script.dataset.term = discussionNumber ? String(discussionNumber) : settings.term;
+        script.dataset.strict = discussionNumber ? "0" : String(global.strict ?? "0");
         script.dataset.reactionsEnabled = String(global.reactionsEnabled ?? "1");
         script.dataset.emitMetadata = String(global.emitMetadata ?? "0");
         script.dataset.inputPosition = global.inputPosition || "top";
@@ -316,6 +322,14 @@
         script.dataset.lang = global.lang || "en";
         if (global.loading) script.dataset.loading = global.loading;
         host.appendChild(script);
+        if (discussionNumber) {
+          const direct = document.createElement('a');
+          direct.href = discussionUrl(settings.term, discussionNumber);
+          direct.target = '_blank'; direct.rel = 'noopener';
+          direct.className = 'direct-discussion-link';
+          direct.textContent = 'Open this discussion on GitHub ↗';
+          host.appendChild(direct);
+        }
 
         button.setAttribute("aria-expanded", "true");
         const label = button.querySelector("span:last-child");
@@ -330,7 +344,7 @@
             helper.className = "comments-placeholder giscus-diagnostic";
             helper.innerHTML = `<strong>The discussion widget has not loaded yet.</strong><br>
               Test the site through GitHub Pages or <code>preview_local.bat</code> (not by double-clicking the HTML file), and confirm that the Giscus GitHub App has access to <strong>${global.repo}</strong>.<br>
-              <a href="${discussionSearchUrl(settings.term)}" target="_blank" rel="noopener">Open/search this pillar discussion directly on GitHub</a> ·
+              <a href="${discussionUrl(settings.term, discussionNumber)}" target="_blank" rel="noopener">Open/search this pillar discussion directly on GitHub</a> ·
               <a href="https://github.com/apps/giscus" target="_blank" rel="noopener">Check Giscus App access</a>`;
             host.appendChild(helper);
           }
@@ -351,7 +365,7 @@
     const canonicalKeys = {
       fca: ['fcaRationaleEligibility','fcaContractualConditions','fcaCurtailmentOperation','fcaEconomicArrangements'],
       tmf: ['marketArchitecture','subMarketCoordination','marketOptimization','marketOperation','networkRepresentation'],
-      tariff: ['tariff-cost-driver','tariff-resolution','tariff-response','tariff-fairness','tariff-coordination','tariff-performance']
+      tariff: ['tariffPillar1','tariffPillar2','tariffPillar3','tariffPillar4']
     };
     const uniqueKeys = canonicalKeys[scope];
     const keyForElement = (el) => {
@@ -366,7 +380,7 @@
     const progressBox = document.querySelector('.feedback-progress');
     if (!progressBox && !progressActions.length) return;
 
-    const storageKey = `${scope}-feedback-progress:session-v23`;
+    const storageKey = `${scope}-feedback-progress:${scope === "tariff" ? "session-v33" : "session-v23"}`;
     const noFurtherStorageKey = storageKey + ':no-further';
     const celebrationStorageKey = storageKey + ':celebrated';
 

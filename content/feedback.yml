@@ -23,6 +23,7 @@ mechanisms:
   label: Network Tariffs
   form_url: '#'
   giscus_term: flex-tariff-design
+  giscus_number: 20
   giscus_category: ''
   giscus_category_id: ''
 - key: flexibility-connection-agreement
@@ -46,7 +47,8 @@ tmf_sections:
   poll_url: '#'
   poll_title: TMF Pillar 1 — Structured assessment
   qna_title: TMF Pillar 1 — Entire Market Architecture
-  qna_prompt: Can this pillar describe an existing flexibility market unambiguously and guide a new distribution-level market?
+  qna_prompt: Can this pillar describe an existing flexibility market unambiguously
+    and guide a new distribution-level market?
   qna_prompts:
   - Are sub-market number, GOT, GCT, MTU and market type sufficient?
   - Are service, product and technical requirements clearly separated?
@@ -60,8 +62,8 @@ tmf_sections:
   poll_url: '#'
   poll_title: TMF Pillar 2 — Structured assessment
   qna_title: TMF Pillar 2 — Sub-market Coordination
-  qna_prompt: Does this pillar capture how shared flexibility is allocated across interacting markets without double use or
-    conflicting activation?
+  qna_prompt: Does this pillar capture how shared flexibility is allocated across
+    interacting markets without double use or conflicting activation?
   qna_prompts:
   - Are priority/exclusivity and TSO access to DERs explicit enough?
   - Are formal/conditional commitment rules sufficient?
@@ -75,7 +77,8 @@ tmf_sections:
   poll_url: '#'
   poll_title: TMF Pillar 3 — Structured assessment
   qna_title: TMF Pillar 3 — Market Optimisation
-  qna_prompt: Do these optimisation fields distinguish existing designs and guide a new coordinated distribution-level market?
+  qna_prompt: Do these optimisation fields distinguish existing designs and guide
+    a new coordinated distribution-level market?
   qna_prompts:
   - Is centralised/decentralised/distributed organisation clear enough?
   - Do simultaneous/sequential/independent choices capture the clearing relationship?
@@ -89,7 +92,8 @@ tmf_sections:
   poll_url: '#'
   poll_title: TMF Pillar 4 — Structured assessment
   qna_title: TMF Pillar 4 — Market Operation
-  qna_prompt: Does this pillar contain the minimum information needed to compare and implement sub-market operation?
+  qna_prompt: Does this pillar contain the minimum information needed to compare and
+    implement sub-market operation?
   qna_prompts:
   - Are remuneration options sufficient?
   - Is availability versus activation remuneration clear?
@@ -103,48 +107,40 @@ tmf_sections:
   poll_url: '#'
   poll_title: TMF Pillar 5 — Structured assessment
   qna_title: TMF Pillar 5 — Network Representation
-  qna_prompt: Does this pillar capture how and when network constraints enter the market so that results remain physically
-    feasible?
+  qna_prompt: Does this pillar capture how and when network constraints enter the
+    market so that results remain physically feasible?
   qna_prompts:
   - Are comprehensive grid data, partial grid data and empirical rules sufficient?
   - At which phases should network constraints enter?
   - What validation is needed when simplified representations are used?
   - What additional option is needed for practical DSO implementation?
 dimension_pages:
-- key: tariff-coordination
-  label: Coordination with other signals
+- key: tariffPillar1
+  label: Cost basis and charge structure
   form_url: '#'
-  giscus_term: tariff-coordination
+  giscus_term: NT Pillar 1 — Cost basis and charge structure
+  giscus_number: 16
   giscus_category: ''
   giscus_category_id: ''
-- key: tariff-performance
-  label: Evidence and performance
+- key: tariffPillar2
+  label: Granularity of the price signal
   form_url: '#'
-  giscus_term: tariff-performance
+  giscus_term: NT Pillar 2 — Granularity of the price signal
+  giscus_number: 17
   giscus_category: ''
   giscus_category_id: ''
-- key: tariff-fairness
-  label: Fairness and protection
+- key: tariffPillar3
+  label: Price updating and metering
   form_url: '#'
-  giscus_term: tariff-fairness
+  giscus_term: NT Pillar 3 — Price updating and metering
+  giscus_number: 18
   giscus_category: ''
   giscus_category_id: ''
-- key: tariff-cost-driver
-  label: Network cost driver
+- key: tariffPillar4
+  label: Customer treatment
   form_url: '#'
-  giscus_term: tariff-cost-driver
-  giscus_category: ''
-  giscus_category_id: ''
-- key: tariff-response
-  label: Response capability
-  form_url: '#'
-  giscus_term: tariff-response
-  giscus_category: ''
-  giscus_category_id: ''
-- key: tariff-resolution
-  label: Temporal and locational resolution
-  form_url: '#'
-  giscus_term: tariff-resolution
+  giscus_term: NT Pillar 4 — Customer treatment
+  giscus_number: 19
   giscus_category: ''
   giscus_category_id: ''
 fca_sections:
@@ -153,52 +149,66 @@ fca_sections:
   giscus_term: FCA Pillar 1 — Rationale and eligibility
   qna_term: FCA Pillar 1 — Rationale and eligibility
   qna_title: FCA Pillar 1 — Rationale and eligibility
-  qna_prompt: Does this pillar clearly distinguish the network conditions, eligibility, benefits and access regime for a flexible
-    connection?
+  qna_prompt: Does this pillar clearly distinguish the network conditions, eligibility,
+    benefits and access regime for a flexible connection?
   qna_prompts:
-  - Does the pillar clearly separate the DSO/TSO's reason for offering a flexible connection (the benefit) from the technical
-    cause that makes it necessary (the connection criteria)?
-  - After reviewing this pillar, is it clear why a DSO/TSO would choose a Flexible Connection Agreement instead of reinforcement,
-    local markets or other flexibility mechanisms and under what conditions?
-  - Are the network connection criteria (capacity limit, voltage level limit, short-circuit power, thermal limits, security
-    criteria) clearly distinct from each other, or do some of them overlap?
-  - Is the distinction between new connections and capacity increases for existing users clear and useful in this pillar?
+  - Does the pillar clearly separate the DSO/TSO's reason for offering a flexible
+    connection (the benefit) from the technical cause that makes it necessary (the
+    connection criteria)?
+  - After reviewing this pillar, is it clear why a DSO/TSO would choose a Flexible
+    Connection Agreement instead of reinforcement, local markets or other flexibility
+    mechanisms and under what conditions?
+  - Are the network connection criteria (capacity limit, voltage level limit, short-circuit
+    power, thermal limits, security criteria) clearly distinct from each other, or
+    do some of them overlap?
+  - Is the distinction between new connections and capacity increases for existing
+    users clear and useful in this pillar?
 - key: fcaContractualConditions
   label: Contractual conditions
   giscus_term: FCA Pillar 2 — Contractual conditions
   qna_term: FCA Pillar 2 — Contractual conditions
   qna_title: FCA Pillar 2 — Contractual conditions
-  qna_prompt: Do the contractual features clearly specify firmness, duration, curtailment limits and charges?
+  qna_prompt: Do the contractual features clearly specify firmness, duration, curtailment
+    limits and charges?
   qna_prompts:
-  - Do the options for pre-definition of curtailment period (fixed, no predefined) cover how curtailment periods can be pre-defined?
-  - Should the curtailment limit be considered a contractual condition or an operational characteristic of the connection?
-  - Does the pillar make the difference between “Connection costs” and “Network charges” clear enough?
-  - Do the curtailment allocation options (pro-rata, LIFO, auction, merit order, proportional to the congestion created) reflect
-    how curtailment is shared among users in practice?
+  - Do the options for pre-definition of curtailment period (fixed, no predefined)
+    cover how curtailment periods can be pre-defined?
+  - Should the curtailment limit be considered a contractual condition or an operational
+    characteristic of the connection?
+  - Does the pillar make the difference between “Connection costs” and “Network charges”
+    clear enough?
+  - Do the curtailment allocation options (pro-rata, LIFO, auction, merit order, proportional
+    to the congestion created) reflect how curtailment is shared among users in practice?
 - key: fcaCurtailmentOperation
   label: Activation and operation
   giscus_term: FCA Pillar 3 — Curtailment activation and operation
   qna_term: FCA Pillar 3 — Curtailment activation and operation
   qna_title: FCA Pillar 3 — Curtailment activation and operation
-  qna_prompt: Do the trigger, notification and activation features describe the operational sequence of curtailment?
+  qna_prompt: Do the trigger, notification and activation features describe the operational
+    sequence of curtailment?
   qna_prompts:
-  - Do event type triggering activation, curtailment notification and activation mode together describe the full sequence
-    of a curtailment event (trigger, notice, execution) or is a step missing?
-  - Do the event types (emergency, maintenance, contingency, expected contingency) cover all the situations in which curtailment
-    can be triggered?
-  - Is activation mode truly independent of curtailment notification, given that automated schemes generally allow shorter
-    notice periods?
-  - Do you think the pillar can capture how curtailment is performed, either as a partial power limitation or as a full disconnection?
+  - Do event type triggering activation, curtailment notification and activation mode
+    together describe the full sequence of a curtailment event (trigger, notice, execution)
+    or is a step missing?
+  - Do the event types (emergency, maintenance, contingency, expected contingency)
+    cover all the situations in which curtailment can be triggered?
+  - Is activation mode truly independent of curtailment notification, given that automated
+    schemes generally allow shorter notice periods?
+  - Do you think the pillar can capture how curtailment is performed, either as a
+    partial power limitation or as a full disconnection?
 - key: fcaEconomicArrangements
   label: Economic arrangements
   giscus_term: FCA Pillar 4 — Economic arrangements
   qna_term: FCA Pillar 4 — Economic arrangements
   qna_title: FCA Pillar 4 — Economic arrangements
-  qna_prompt: Does this pillar identify what is compensated, how prices are set and who bears the economic risk?
+  qna_prompt: Does this pillar identify what is compensated, how prices are set and
+    who bears the economic risk?
   qna_prompts:
-  - Are compensation variable, compensation formation mechanism, value stacking opportunities and imbalance responsibility
-    independent features or should some of them be merged?
-  - Does the pillar adequately capture how risks and rewards are distributed between the customer and the DSO/TSO?
-  - Does this pillar make it possible to identify situations where double charging or double compensation may occur?
-  - Do the compensation options (auction-based, fixed, local flexibility market-indexed, none) cover all possible ways of
-    compensating curtailed users?
+  - Are compensation variable, compensation formation mechanism, value stacking opportunities
+    and imbalance responsibility independent features or should some of them be merged?
+  - Does the pillar adequately capture how risks and rewards are distributed between
+    the customer and the DSO/TSO?
+  - Does this pillar make it possible to identify situations where double charging
+    or double compensation may occur?
+  - Do the compensation options (auction-based, fixed, local flexibility market-indexed,
+    none) cover all possible ways of compensating curtailed users?

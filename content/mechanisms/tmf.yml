@@ -1,84 +1,80 @@
 editorial_status: approved
 hero:
-  title: Electricity System Services Market Framework
-  statement: A changing grid needs a compass for its markets.
-  lead: A five-pillar taxonomy for describing market architecture, coordination, optimisation, operation and network
-    representation, applicable to local flexibility markets.
-  primary_button: Explore the proposal
-  secondary_button: Contribute feedback
+  title: Electricity System Services Market
+  statement: Theoretical Market Framework
+  lead: A proposed common vocabulary for describing and comparing markets for electricity system services.
+  primary_button: View the five pillars
+  secondary_button: Expert review
 sections:
   journey:
-    eyebrow: The journey
-    title: Four questions guide the discussion before the framework
-    text: Four short questions introduce the proposal before the five pillars.
+    eyebrow: Framework scope
+    title: Scope and application
+    text: ''
   idea:
-    eyebrow: What is the proposal?
-    title: A market framework is not a diagram. It is a grammar for change.
+    eyebrow: Purpose
+    title: Common market description
     text: ''
   why:
-    eyebrow: Why does it matter?
-    title: Flexibility is a coordination problem before it becomes a market product.
+    eyebrow: Regulatory context
+    title: Procurement of flexibility services
     text: ''
   affected:
-    eyebrow: Who needs a common language?
-    title: The framework connects actors who often see only one part of the market
+    eyebrow: Actors
+    title: Market roles and actors
     text: ''
   where:
-    eyebrow: Where can it be applied?
-    title: From real markets to comparable design choices
+    eyebrow: Application
+    title: Mapping existing market arrangements
     text: ''
   case-example:
     eyebrow: Illustrative case
-    title: Case example — from five filled Theoretical Market Framework tables to one market-architecture view
-    text: 'A worked case shows the process: complete the five pillar tables with consistent market labels, then translate
-      them into one architecture view.'
+    title: Illustrative market mapping
+    text: The example illustrates how the five completed tables can be represented in a market architecture.
   framework-view:
-    eyebrow: The framework
-    title: Five pillars for describing and designing flexibility markets
-    text: Each pillar captures one design layer; together they provide a comparable market description.
+    eyebrow: Taxonomy
+    title: Five pillars of the Theoretical Market Framework
+    text: Select a pillar to view its features and definitions.
   review:
-    eyebrow: Your contribution
-    title: Help us make the framework sharper, not just more complete.
-    text: Open a pillar page, scan the definitions and mapping table, then leave focused feedback.
+    eyebrow: Review procedure
+    title: Expert review
+    text: Review whether the features and options describe existing arrangements consistently.
   final-feedback:
-    eyebrow: Final feedback
-    title: Overall comments and supporting material
-    text: Share cross-pillar comments, concerns, examples, references, or supporting material.
+    eyebrow: Cross-pillar review
+    title: General comments
+    text: Comment on terminology, missing features and interactions across pillars.
 pillars:
 - id: market-architecture
-  eyebrow: The structure of exchange
+  eyebrow: Pillar 1
   title: Market architecture
   summary: Defines the sub-markets, timing, products, location and actor roles.
 - id: sub-market-coordination
-  eyebrow: The logic of interaction
+  eyebrow: Pillar 2
   title: Sub-market coordination
   summary: Defines how interacting markets share flexibility and coordinate decisions.
 - id: market-optimization
-  eyebrow: The clearing intelligence
-  title: Market optimization
+  eyebrow: Pillar 3
+  title: Market optimisation
   summary: Defines how markets are organised, cleared and optimised.
 - id: market-operation
-  eyebrow: The procedure of trust
+  eyebrow: Pillar 4
   title: Market operation
   summary: Defines payment, clearing, procurement frequency and bid rules.
 - id: network-representation
-  eyebrow: The physics inside the market
+  eyebrow: Pillar 5
   title: Network representation
   summary: Defines how network constraints are represented and when they enter the market process.
 case_example:
   image: assets/case-example-market-structure.png
   image_alt: Illustrative case market architecture mapped from the Theoretical Market Framework tables
   image_caption: Worked architecture produced from the five filled framework tables.
-  explanation_title: How to fill the tables and translate them into the figure
-  explanation_intro: Keep the same Market 1–4 labels across all five tables. Record only known information; use Additional
-    Information for assumptions, exceptions, and pairwise conditions.
+  explanation_title: Mapping procedure
+  explanation_intro: Use consistent market identifiers across the five tables. Record applicable options and unknown values
+    separately.
   explanation_points:
-  - '1. Pillar 1 defines each market: timing, product, location, and actors. Each market becomes a block.'
-  - 2. Keep the same labels in Pillars 2–5 to describe coordination, clearing, operation, and network constraints.
-  - 3. Use “Not applicable” where needed and record uncertainty in Additional Information.
-  - 4. Position blocks in time using GOT/GCT/MTU and by layer using buyer, operator, and location.
-  - 5. Draw links only when coordination rules support them; use the remaining pillars to explain how the sessions work.
-  downloads_title: Download the illustrative case
+  - Identify sub-markets, timing, services, products, locations and roles in Pillar 1.
+  - Use the same identifiers in Pillars 2–5 to describe coordination, optimisation, operation and network representation.
+  - Use the completed entries to position market blocks and represent documented interactions.
+  downloads_title: Case materials
   downloads:
   - title: Case example — filled tables + figure
     description: Five filled framework tables plus the resulting market-architecture figure.
@@ -88,7 +84,7 @@ case_example:
     description: Standalone architecture figure derived from the structured mapping.
     file: docs/materials/case-example-market-structure.png
     label: Download figure
-  mapping_title: From table entries to the figure
+  mapping_title: Relationship between table entries and figure
   mapping_rows:
   - table_input: Pillar 1 — sub-markets + timing
     determines: Number of blocks and time position

@@ -1,0 +1,86 @@
+/* Self-contained, homepage-only framework layout. Embedded by scripts/build.py. */
+#mechanism-road .taxonomy-map-dso{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:1440px;margin:0 auto;text-align:center;box-sizing:border-box;font-family:inherit;color:#123b5e;line-height:1.45}
+#mechanism-road .taxonomy-map-dso *{box-sizing:border-box;min-width:0}
+#mechanism-road .taxonomy-map-dso h3,#mechanism-road .taxonomy-map-dso h4,#mechanism-road .taxonomy-map-dso h5,#mechanism-road .taxonomy-map-dso p{margin:0;text-align:center;overflow-wrap:break-word}
+#mechanism-road .taxonomy-topbar{display:block;background:#0d5d9c;border:0;border-radius:16px;padding:17px 20px;box-shadow:none}
+#mechanism-road .taxonomy-topbar h3{color:#fff;font-size:1.35rem;line-height:1.3;font-weight:800}
+#mechanism-road .taxonomy-branches{display:grid;grid-template-columns:minmax(135px,1fr) minmax(0,5.4fr);grid-template-rows:auto 30px auto auto;gap:12px;align-items:stretch}
+#mechanism-road .taxonomy-right-column{display:contents}
+#mechanism-road .taxonomy-reinforcement{grid-column:1;grid-row:1/4;display:flex;align-items:center;justify-content:center;text-align:center;align-self:stretch;background:#1b345f;border-radius:16px;padding:18px 12px;color:#fff}
+#mechanism-road .taxonomy-reinforcement h3{color:#fff;font-size:1.12rem;line-height:1.35;font-weight:750}
+#mechanism-road .taxonomy-flexibility{grid-column:2;grid-row:1;background:#1b345f;border:0;border-radius:16px;padding:16px;box-shadow:none}
+#mechanism-road .taxonomy-group-title{color:#fff;font-size:1.2rem;line-height:1.35;font-weight:750;margin:0 0 12px}
+#mechanism-road .taxonomy-service-shell{background:#d7eaf6;border-radius:12px;padding:14px}
+#mechanism-road .taxonomy-service-title{font-size:1.08rem;font-weight:750;color:#193e62;margin:0 0 10px}
+#mechanism-road .taxonomy-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+#mechanism-road .taxonomy-services span{display:flex;align-items:center;justify-content:center;background:#087ca3;color:white;padding:11px 8px;border-radius:8px;font-size:.95rem;font-weight:700;line-height:1.3}
+#mechanism-road .taxonomy-services span:nth-child(2){background:#0b5b94}
+#mechanism-road .taxonomy-procedure-arrows,#mechanism-road .taxonomy-lower-panel,#mechanism-road .taxonomy-resource-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,6.6fr);gap:12px;align-items:stretch;margin:0;min-width:0}
+#mechanism-road .taxonomy-procedure-arrows{grid-column:2;grid-row:2;align-items:center;gap:12px}
+#mechanism-road .taxonomy-arrow{display:flex;height:30px;align-items:center;justify-content:center}
+#mechanism-road .taxonomy-arrow::before{content:"";display:block;width:32px;height:30px;background:#74a9cc;clip-path:polygon(50% 0,100% 48%,69% 48%,69% 100%,31% 100%,31% 48%,0 48%)}
+#mechanism-road .taxonomy-lower-panel{grid-column:2;grid-row:3}
+#mechanism-road .taxonomy-owned{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 10px;background:#d7eaf6;border:1px solid #aac9dd;border-radius:12px;box-shadow:none}
+#mechanism-road .taxonomy-owned h4{color:#173e62;font-size:.95rem;line-height:1.4;font-weight:750}
+#mechanism-road .taxonomy-third-party{display:block;background:#d7eaf6;border:1px solid #aac9dd;border-radius:12px;padding:12px;box-shadow:none}
+#mechanism-road .taxonomy-third-party>h4{color:#173e62;font-size:1.06rem;font-weight:750;line-height:1.35;margin:0 0 12px}
+#mechanism-road .taxonomy-mechanisms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px;align-items:stretch}
+#mechanism-road .taxonomy-implicit,#mechanism-road .taxonomy-explicit{display:flex;flex-direction:column;gap:8px}
+#mechanism-road .taxonomy-type{background:#1b345f;color:#fff;font-weight:750;font-size:.9rem;line-height:1.3;border-radius:10px 10px 0 0;padding:9px 5px}
+#mechanism-road .taxonomy-explicit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;align-items:stretch}
+#mechanism-road .taxonomy-block{display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:flex-start;text-align:center;min-width:0;height:auto;padding:14px 10px;background:#fff;border:0;border-top:4px solid #258abd;border-radius:11px;box-shadow:0 4px 10px rgba(13,50,81,.06)}
+#mechanism-road .taxonomy-implicit .taxonomy-block{flex:1}
+#mechanism-road .taxonomy-connection{border-top-color:#258abd}
+#mechanism-road .taxonomy-market{border-top-color:#258abd}
+#mechanism-road .taxonomy-rules{border-top-color:#76889b}
+#mechanism-road .taxonomy-block h3{font-size:1rem;font-weight:750;line-height:1.35;color:#123e65}
+#mechanism-road .taxonomy-block p{color:#354f66;font-size:.89rem;line-height:1.5}
+#mechanism-road .taxonomy-link-heading{display:inline;color:#124a75;text-decoration:underline;text-decoration-color:#6aabc8;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:800;transition:color .15s ease}
+#mechanism-road .taxonomy-link-heading:hover{color:#0083ae;text-decoration-thickness:2px}
+#mechanism-road .taxonomy-link-heading:focus-visible{outline:2px solid #087caa;outline-offset:4px;border-radius:2px}
+#mechanism-road .taxonomy-resource-row{grid-column:2;grid-row:4}
+#mechanism-road .taxonomy-assets{grid-column:2;display:block;margin:0;padding:0 12px;text-align:center}
+#mechanism-road .taxonomy-asset-arrows,#mechanism-road .taxonomy-resource-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#mechanism-road .taxonomy-asset-arrows{margin:0 0 6px}
+#mechanism-road .taxonomy-asset-arrows span{display:flex;align-items:center;justify-content:center;height:26px;font-size:0}
+#mechanism-road .taxonomy-asset-arrows span::before{content:"";display:block;width:25px;height:26px;background:#247ba5;clip-path:polygon(50% 0,100% 48%,69% 48%,69% 100%,31% 100%,31% 48%,0 48%)}
+#mechanism-road .taxonomy-resource-types strong{display:block;padding:10px 6px;border-radius:8px;background:#174f79;color:#fff;font-size:.88rem;line-height:1.35;font-weight:750}
+#mechanism-road .taxonomy-resource-types strong:nth-child(2){background:#247ba5}
+#mechanism-road .taxonomy-resource-types strong:nth-child(3){background:#16858a}
+#mechanism-road .taxonomy-resource-types small{display:block;color:inherit;font-weight:500;line-height:1.3;font-size:.74rem;margin-top:3px}
+#mechanism-road .taxonomy-resource-caption{display:block;color:#234c6d;font-size:.87rem;font-weight:750;margin:8px 0 0}
+#mechanism-road .taxonomy-caption{max-width:1120px;margin:4px auto 0;padding:12px 14px;border-top:1px solid #cbdce8;color:#3e586e;font-size:.81rem;line-height:1.7;text-align:center}
+#mechanism-road .taxonomy-caption a{color:#15577f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+#mechanism-road .taxonomy-caption .taxonomy-source{font-weight:750}
+@media (max-width:1100px){
+ #mechanism-road .taxonomy-branches{grid-template-columns:minmax(115px,1fr) minmax(0,5.4fr)}
+ #mechanism-road .taxonomy-procedure-arrows,#mechanism-road .taxonomy-lower-panel,#mechanism-road .taxonomy-resource-row{grid-template-columns:minmax(94px,1fr) minmax(0,6fr);gap:8px}
+ #mechanism-road .taxonomy-block{padding:10px 8px}
+ #mechanism-road .taxonomy-block p{font-size:.84rem}
+}
+@media (max-width:900px){
+ #mechanism-road .taxonomy-branches{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:10px}
+ #mechanism-road .taxonomy-reinforcement,#mechanism-road .taxonomy-flexibility,#mechanism-road .taxonomy-procedure-arrows,#mechanism-road .taxonomy-lower-panel,#mechanism-road .taxonomy-resource-row{grid-column:1;grid-row:auto}
+ #mechanism-road .taxonomy-reinforcement{min-height:62px}
+ #mechanism-road .taxonomy-procedure-arrows,#mechanism-road .taxonomy-lower-panel,#mechanism-road .taxonomy-resource-row{grid-template-columns:minmax(100px,1fr) minmax(0,6fr)}
+ #mechanism-road .taxonomy-arrow.arrow-left{display:flex}
+}
+@media (max-width:650px){
+ #mechanism-road .taxonomy-map-dso{gap:10px}
+ #mechanism-road .taxonomy-topbar{padding:14px 10px}
+ #mechanism-road .taxonomy-flexibility{padding:12px}
+ #mechanism-road .taxonomy-service-shell{padding:10px}
+ #mechanism-road .taxonomy-service-title{font-size:.96rem}
+ #mechanism-road .taxonomy-services span{font-size:.8rem}
+ #mechanism-road .taxonomy-lower-panel{grid-template-columns:1fr}
+ #mechanism-road .taxonomy-procedure-arrows{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mechanism-road .taxonomy-resource-row{grid-template-columns:1fr}
+ #mechanism-road .taxonomy-assets{grid-column:1;padding:0}
+ #mechanism-road .taxonomy-third-party{padding:10px}
+ #mechanism-road .taxonomy-mechanisms,#mechanism-road .taxonomy-explicit-grid{grid-template-columns:1fr}
+ #mechanism-road .taxonomy-block{padding:12px}
+ #mechanism-road .taxonomy-block p{font-size:.9rem}
+ #mechanism-road .taxonomy-resource-types strong{font-size:.78rem}
+ #mechanism-road .taxonomy-resource-types small{font-size:.65rem}
+ #mechanism-road .taxonomy-caption{padding:10px 4px}
+}

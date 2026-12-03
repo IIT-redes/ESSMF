@@ -1,0 +1,53 @@
+num: '03'
+slug: price-updating-metering
+file: tariff-price-updating-metering.html
+anchor: tariff-price-updating-metering
+key: tariffPillar3
+title: Price updating and metering
+subtitle: When are charges set and how is network use measured?
+summary: Price setting periodicity and metering intervals.
+philosophy: This pillar covers the practical implementation of the tariff. It covers
+  how often charges are recalculated and how precisely customer usage is measured.
+  Metering capability sets the limit on how granular the tariff and any interacting
+  mechanism can be.
+rows:
+- dim: Price setting periodicity
+  definition: It defines the interval at which network charges are set or recalculated.
+  options: Year-ahead (static)/ Month-ahead/ Day-ahead/ Intraday / near real-time/
+    Ex-post (after use)
+  read: Select when charges are set. If another periodicity applies, describe it under
+    "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 11)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 8)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+- dim: Temporal granularity of measurements
+  definition: It defines the time interval at which customer usage is metered, for
+    example, with smart meters.
+  options: Yearly/ Monthly/ Time-of-use/ Hourly interval/ 15-min interval
+  read: Select the metering interval. If another interval applies, describe it under
+    "Other".
+  sources:
+  - label: Joint ISGAN WG9 (Table 1, p. 12)
+    open: https://iea-isgan.org/wp-content/uploads/2026/01/Flexibility-Acquisition-Mechanism-Designs.pdf
+    download: ../docs/materials/tariff/isgan-flexibility-acquisition-mechanism-designs.pdf
+    external_pdf: false
+  - label: Ormeño-Mejía et al. 2024 (p. 8)
+    open: https://link.springer.com/article/10.1007/s40518-024-00236-7
+    download: ../docs/materials/tariff/ormeno-mejia-2024-flexibility-mechanism-interactions.pdf
+    external_pdf: false
+prompts:
+- Is it clear how 'Temporal granularity of charges' differs from 'Temporal granularity
+  of measurements', and that charges cannot be more time-granular than the metering
+  interval allows?
+- Is it clear that setting tariffs closer to delivery (from year-ahead to day-ahead
+  or intraday) turns the tariff into a more dynamic signal, allowing customers to
+  adapt their usage to actual grid problems?
+giscus: NT Pillar 3 — Price updating and metering
+download_file: docs/materials/tariff/NT_Table_pillar_3.docx
+preview_image: assets/nt-pillar-3-mapping-preview.png
